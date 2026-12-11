@@ -17,7 +17,6 @@
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             lblTitle = new Label();
             lblUsername = new Label();
             txtUsername = new TextBox();
@@ -33,10 +32,10 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.BackColor = Color.Lime;
+            lblTitle.BackColor = SystemColors.Control;
             lblTitle.CausesValidation = false;
             lblTitle.Font = new Font("Perpetua", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.ForeColor = SystemColors.ButtonFace;
+            lblTitle.ForeColor = SystemColors.ActiveCaptionText;
             lblTitle.Location = new Point(28, 45);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(119, 42);
@@ -138,7 +137,6 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(559, 458);
             Controls.Add(lnkSignUp);
             Controls.Add(lblNoAccount);

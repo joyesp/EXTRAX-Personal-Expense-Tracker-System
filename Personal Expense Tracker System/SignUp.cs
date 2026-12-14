@@ -1,11 +1,10 @@
-﻿namespace Personal_Expense_Tracker_System
+namespace Personal_Expense_Tracker_System
 {
     public partial class SignUp : Form
     {
         public SignUp()
         {
             InitializeComponent();
-
             textBox3.UseSystemPasswordChar = true;
             textBox4.UseSystemPasswordChar = true;
 
@@ -14,38 +13,47 @@
             linkLabel1.LinkClicked += linkLabel1_LinkClicked;
         }
 
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
+        private void label4_Click(object sender, EventArgs e) { }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(textBox1.Text) ||
-                string.IsNullOrWhiteSpace(textBox2.Text) ||
-                string.IsNullOrWhiteSpace(textBox3.Text) ||
+            string username = textBox1.Text.Trim();
+            string email = textBox2.Text.Trim();
+            string password = textBox3.Text;
+
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password) ||
                 string.IsNullOrWhiteSpace(textBox4.Text))
             {
                 MessageBox.Show("Please complete all fields.",
-                    "Missing Information",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                    "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (textBox3.Text != textBox4.Text)
+            if (password != textBox4.Text)
             {
                 MessageBox.Show("Passwords do not match.",
-                    "Registration Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                    "Registration Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            MessageBox.Show("Registration successful!",
-                "Success",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            try
+            {
+                bool registered = TrackerDataStore.Register(username, email, password, out string message);
+                MessageBox.Show(message,
+                    registered ? "Success" : "Registration Error",
+                    MessageBoxButtons.OK,
+                    registered ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+
+                if (registered)
+                    this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to save the account.\n" + ex.Message,
+                    "Storage Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -54,15 +62,12 @@
             textBox2.Clear();
             textBox3.Clear();
             textBox4.Clear();
-
             textBox1.Focus();
         }
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            Form1 loginForm = new Form1();
-            loginForm.Show();
-            this.Hide();
+            this.Close();
         }
     }
 }

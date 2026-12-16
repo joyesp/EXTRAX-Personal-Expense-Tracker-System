@@ -37,6 +37,10 @@ namespace Personal_Expense_Tracker_System
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
             button1 = new Button();
+            lblExpenseRecords = new Label();
+            lstExpenses = new ListBox();
+            lblExpenseCount = new Label();
+            lblTotalAmount = new Label();
             pnlTitleBar.SuspendLayout();
             panel3.SuspendLayout();
             SuspendLayout();
@@ -90,11 +94,11 @@ namespace Personal_Expense_Tracker_System
             // lblAppTitle
             // 
             lblAppTitle.AutoSize = true;
-            lblAppTitle.Font = new Font("Verdana", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAppTitle.Font = new Font("Perpetua", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAppTitle.ForeColor = SystemColors.Control;
             lblAppTitle.Location = new Point(12, 9);
             lblAppTitle.Name = "lblAppTitle";
-            lblAppTitle.Size = new Size(272, 22);
+            lblAppTitle.Size = new Size(203, 21);
             lblAppTitle.TabIndex = 1;
             lblAppTitle.Text = "Personal Expense Tracker";
             // 
@@ -120,49 +124,11 @@ namespace Personal_Expense_Tracker_System
             panel3.Size = new Size(320, 560);
             panel3.TabIndex = 1;
             // 
-            // btnClear
-            // 
-            btnClear.BackColor = Color.DarkBlue;
-            btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Verdana", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClear.ForeColor = SystemColors.Control;
-            btnClear.Location = new Point(195, 481);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(79, 42);
-            btnClear.TabIndex = 10;
-            btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = false;
-            // 
-            // btnDelete
-            // 
-            btnDelete.BackColor = Color.Red;
-            btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Verdana", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDelete.ForeColor = SystemColors.ActiveCaptionText;
-            btnDelete.Location = new Point(109, 481);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(79, 42);
-            btnDelete.TabIndex = 9;
-            btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = false;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.BackColor = SystemColors.Control;
-            btnUpdate.FlatStyle = FlatStyle.Flat;
-            btnUpdate.Font = new Font("Verdana", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUpdate.Location = new Point(24, 481);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(79, 42);
-            btnUpdate.TabIndex = 3;
-            btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = false;
-            // 
             // btnAdd
             // 
             btnAdd.BackColor = Color.Gold;
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Verdana", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAdd.Font = new Font("Tempus Sans ITC", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnAdd.ForeColor = SystemColors.ActiveCaptionText;
             btnAdd.Location = new Point(24, 427);
             btnAdd.Name = "btnAdd";
@@ -193,11 +159,11 @@ namespace Personal_Expense_Tracker_System
             // lblDate
             // 
             lblDate.AutoSize = true;
-            lblDate.Font = new Font("Verdana", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDate.Font = new Font("Tempus Sans ITC", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDate.ForeColor = SystemColors.Control;
             lblDate.Location = new Point(24, 352);
             lblDate.Name = "lblDate";
-            lblDate.Size = new Size(41, 16);
+            lblDate.Size = new Size(38, 17);
             lblDate.TabIndex = 8;
             lblDate.Text = "Date";
             lblDate.Click += label6_Click;
@@ -205,11 +171,11 @@ namespace Personal_Expense_Tracker_System
             // lblCategory
             // 
             lblCategory.AutoSize = true;
-            lblCategory.Font = new Font("Verdana", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCategory.Font = new Font("Tempus Sans ITC", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCategory.ForeColor = SystemColors.Control;
             lblCategory.Location = new Point(24, 265);
             lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(74, 16);
+            lblCategory.Size = new Size(67, 17);
             lblCategory.TabIndex = 6;
             lblCategory.Text = "Category";
             // 
@@ -226,11 +192,11 @@ namespace Personal_Expense_Tracker_System
             // lblAmount
             // 
             lblAmount.AutoSize = true;
-            lblAmount.Font = new Font("Verdana", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAmount.Font = new Font("Tempus Sans ITC", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAmount.ForeColor = SystemColors.Control;
             lblAmount.Location = new Point(24, 183);
             lblAmount.Name = "lblAmount";
-            lblAmount.Size = new Size(92, 16);
+            lblAmount.Size = new Size(90, 17);
             lblAmount.TabIndex = 4;
             lblAmount.Text = "Amount (₱)";
             // 
@@ -247,22 +213,22 @@ namespace Personal_Expense_Tracker_System
             // lblName
             // 
             lblName.AutoSize = true;
-            lblName.Font = new Font("Verdana", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblName.Font = new Font("Tempus Sans ITC", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblName.ForeColor = SystemColors.Control;
             lblName.Location = new Point(24, 100);
             lblName.Name = "lblName";
-            lblName.Size = new Size(115, 16);
+            lblName.Size = new Size(100, 17);
             lblName.TabIndex = 3;
             lblName.Text = "Expense Name";
             // 
             // lblSection
             // 
             lblSection.AutoSize = true;
-            lblSection.Font = new Font("Verdana", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSection.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSection.ForeColor = Color.Gold;
             lblSection.Location = new Point(13, 18);
             lblSection.Name = "lblSection";
-            lblSection.Size = new Size(161, 18);
+            lblSection.Size = new Size(141, 19);
             lblSection.TabIndex = 2;
             lblSection.Text = "EXPENSE DETAILS";
             // 
@@ -275,11 +241,91 @@ namespace Personal_Expense_Tracker_System
             button1.Text = "button1";
             button1.UseVisualStyleBackColor = true;
             // 
+            // btnUpdate
+            // 
+            btnUpdate.BackColor = SystemColors.Control;
+            btnUpdate.FlatStyle = FlatStyle.Flat;
+            btnUpdate.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdate.Location = new Point(24, 481);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(79, 42);
+            btnUpdate.TabIndex = 3;
+            btnUpdate.Text = "Update";
+            btnUpdate.UseVisualStyleBackColor = false;
+            // 
+            // btnDelete
+            // 
+            btnDelete.BackColor = Color.Red;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.ForeColor = SystemColors.Control;
+            btnDelete.Location = new Point(109, 481);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(79, 42);
+            btnDelete.TabIndex = 9;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = false;
+            // 
+            // btnClear
+            // 
+            btnClear.BackColor = Color.DarkBlue;
+            btnClear.FlatStyle = FlatStyle.Flat;
+            btnClear.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClear.ForeColor = SystemColors.Control;
+            btnClear.Location = new Point(195, 481);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(79, 42);
+            btnClear.TabIndex = 10;
+            btnClear.Text = "Clear";
+            btnClear.UseVisualStyleBackColor = false;
+            // lblExpenseRecords
+            lblExpenseRecords.AutoSize = true;
+            lblExpenseRecords.Font = new Font("Tempus Sans ITC", 12F, FontStyle.Bold);
+            lblExpenseRecords.ForeColor = Color.DarkBlue;
+            lblExpenseRecords.Location = new Point(375, 55);
+            lblExpenseRecords.Name = "lblExpenseRecords";
+            lblExpenseRecords.Size = new Size(190, 25);
+            lblExpenseRecords.TabIndex = 11;
+            lblExpenseRecords.Text = "SAVED EXPENSES";
+            // lstExpenses
+            lstExpenses.BackColor = Color.MidnightBlue;
+            lstExpenses.ForeColor = Color.WhiteSmoke;
+            lstExpenses.Font = new Font("Tempus Sans ITC", 9F);
+            lstExpenses.FormattingEnabled = true;
+            lstExpenses.HorizontalScrollbar = true;
+            lstExpenses.ItemHeight = 20;
+            lstExpenses.Location = new Point(375, 85);
+            lstExpenses.Name = "lstExpenses";
+            lstExpenses.Size = new Size(650, 444);
+            lstExpenses.TabIndex = 12;
+            // lblExpenseCount
+            lblExpenseCount.AutoSize = true;
+            lblExpenseCount.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold);
+            lblExpenseCount.ForeColor = Color.DarkBlue;
+            lblExpenseCount.Location = new Point(375, 545);
+            lblExpenseCount.Name = "lblExpenseCount";
+            lblExpenseCount.Size = new Size(150, 20);
+            lblExpenseCount.TabIndex = 13;
+            lblExpenseCount.Text = "Total Expenses: 0";
+            // lblTotalAmount
+            lblTotalAmount.AutoSize = true;
+            lblTotalAmount.Font = new Font("Tempus Sans ITC", 9F, FontStyle.Bold);
+            lblTotalAmount.ForeColor = Color.DarkBlue;
+            lblTotalAmount.Location = new Point(375, 575);
+            lblTotalAmount.Name = "lblTotalAmount";
+            lblTotalAmount.Size = new Size(160, 20);
+            lblTotalAmount.TabIndex = 14;
+            lblTotalAmount.Text = "Total Amount: ₱0.00";
+            // 
             // PersonalExpenseTracker
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1067, 640);
+            Controls.Add(lblTotalAmount);
+            Controls.Add(lblExpenseCount);
+            Controls.Add(lstExpenses);
+            Controls.Add(lblExpenseRecords);
             Controls.Add(button1);
             Controls.Add(panel3);
             Controls.Add(pnlTitleBar);
@@ -292,6 +338,7 @@ namespace Personal_Expense_Tracker_System
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -320,5 +367,9 @@ namespace Personal_Expense_Tracker_System
         private Button button1;
         private Button btnDelete;
         private Button btnClear;
+        private Label lblExpenseRecords;
+        private ListBox lstExpenses;
+        private Label lblExpenseCount;
+        private Label lblTotalAmount;
     }
 }

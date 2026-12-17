@@ -14,6 +14,11 @@ namespace Personal_Expense_Tracker_System
             new List<ExpenseRecord>();
 
         private TextBox txtSearch;
+        private ComboBox cmbDateFilter;
+        private Label lblFromDate;
+        private Label lblToDate;
+        private DateTimePicker dtpFilterFrom;
+        private DateTimePicker dtpFilterTo;
 
         public PersonalExpenseTracker() : this("Guest") { }
 
@@ -34,11 +39,64 @@ namespace Personal_Expense_Tracker_System
             txtSearch.PlaceholderText = "Search by expense name or category...";
             Controls.Add(txtSearch);
 
-            // Move the expense list down to make room for the search box.
-            lstExpenses.Location = new Point(375, 125);
-            lstExpenses.Size = new Size(650, 378);
+            // Add a date filter ComboBox below the search box.
+            cmbDateFilter = new ComboBox();
+            cmbDateFilter.Location = new Point(375, 124);
+            cmbDateFilter.Size = new Size(180, 28);
+            cmbDateFilter.Font = new Font("Yu Gothic", 9F);
+            cmbDateFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbDateFilter.Items.AddRange(new object[]
+            {
+                "All Dates",
+                "Today",
+                "This Week",
+                "This Month",
+                "This Year",
+                "Custom Date Range"
+            });
+            cmbDateFilter.SelectedIndex = 0;
+            Controls.Add(cmbDateFilter);
+
+            lblFromDate = new Label();
+            lblFromDate.Text = "From:";
+            lblFromDate.Location = new Point(570, 128);
+            lblFromDate.AutoSize = true;
+            lblFromDate.Font = new Font("Yu Gothic", 9F);
+            lblFromDate.Visible = false;
+            Controls.Add(lblFromDate);
+
+            dtpFilterFrom = new DateTimePicker();
+            dtpFilterFrom.Location = new Point(620, 124);
+            dtpFilterFrom.Size = new Size(130, 25);
+            dtpFilterFrom.Format = DateTimePickerFormat.Short;
+            dtpFilterFrom.Value = DateTime.Today;
+            dtpFilterFrom.Visible = false;
+            Controls.Add(dtpFilterFrom);
+
+            lblToDate = new Label();
+            lblToDate.Text = "To:";
+            lblToDate.Location = new Point(760, 128);
+            lblToDate.AutoSize = true;
+            lblToDate.Font = new Font("Yu Gothic", 9F);
+            lblToDate.Visible = false;
+            Controls.Add(lblToDate);
+
+            dtpFilterTo = new DateTimePicker();
+            dtpFilterTo.Location = new Point(790, 124);
+            dtpFilterTo.Size = new Size(130, 25);
+            dtpFilterTo.Format = DateTimePickerFormat.Short;
+            dtpFilterTo.Value = DateTime.Today;
+            dtpFilterTo.Visible = false;
+            Controls.Add(dtpFilterTo);
+
+            // Move the expense list down to make room for the search and date filters.
+            lstExpenses.Location = new Point(375, 160);
+            lstExpenses.Size = new Size(650, 343);
 
             txtSearch.TextChanged += txtSearch_TextChanged;
+            cmbDateFilter.SelectedIndexChanged += dateFilter_ValueChanged;
+            dtpFilterFrom.ValueChanged += dateFilter_ValueChanged;
+            dtpFilterTo.ValueChanged += dateFilter_ValueChanged;
 
             // Load the available expense categories into the existing combo box.
             cmbCategory.Items.Clear();
@@ -321,17 +379,75 @@ namespace Personal_Expense_Tracker_System
             DisplayExpenses();
         }
 
+        private void dateFilter_ValueChanged(object sender, EventArgs e)
+        {
+            bool customRange = cmbDateFilter.SelectedItem != null &&
+                cmbDateFilter.SelectedItem.ToString() == "Custom Date Range";
+
+            lblFromDate.Visible = customRange;
+            dtpFilterFrom.Visible = customRange;
+            lblToDate.Visible = customRange;
+            dtpFilterTo.Visible = customRange;
+
+            DisplayExpenses();
+        }
+
         private void DisplayExpenses()
         {
             string searchText = txtSearch.Text.Trim();
+            DateTime today = DateTime.Today;
+            DateTime? startDate = null;
+            DateTime? endDate = null;
+            string selectedFilter = cmbDateFilter.SelectedItem == null
+                ? "All Dates"
+                : cmbDateFilter.SelectedItem.ToString();
+
+            switch (selectedFilter)
+            {
+                case "Today":
+                    startDate = today;
+                    endDate = today;
+                    break;
+
+                case "This Week":
+                    int daysSinceMonday = ((int)today.DayOfWeek + 6) % 7;
+                    startDate = today.AddDays(-daysSinceMonday);
+                    endDate = startDate.Value.AddDays(6);
+                    break;
+
+                case "This Month":
+                    startDate = new DateTime(today.Year, today.Month, 1);
+                    endDate = startDate.Value.AddMonths(1).AddDays(-1);
+                    break;
+
+                case "This Year":
+                    startDate = new DateTime(today.Year, 1, 1);
+                    endDate = new DateTime(today.Year, 12, 31);
+                    break;
+
+                case "Custom Date Range":
+                    startDate = dtpFilterFrom.Value.Date;
+                    endDate = dtpFilterTo.Value.Date;
+                    break;
+            }
+
+            lstExpenses.Items.Clear();
+
+            if (startDate.HasValue && endDate.HasValue &&
+                startDate.Value.Date > endDate.Value.Date)
+            {
+                displayedExpenses = new List<ExpenseRecord>();
+                lstExpenses.Items.Add("Start date cannot be later than end date.");
+                return;
+            }
 
             displayedExpenses = allExpenses
                 .Where(expense =>
-                    expense.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                    expense.Category.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                    (expense.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                     expense.Category.Contains(searchText, StringComparison.OrdinalIgnoreCase)) &&
+                    (!startDate.HasValue || expense.Date.Date >= startDate.Value.Date) &&
+                    (!endDate.HasValue || expense.Date.Date <= endDate.Value.Date))
                 .ToList();
-
-            lstExpenses.Items.Clear();
 
             foreach (ExpenseRecord expense in displayedExpenses)
             {
@@ -344,7 +460,7 @@ namespace Personal_Expense_Tracker_System
                 lstExpenses.Items.Add(expenseText);
             }
 
-            if (displayedExpenses.Count == 0 && searchText != "")
+            if (displayedExpenses.Count == 0)
             {
                 lstExpenses.Items.Add("No matching expenses found.");
             }

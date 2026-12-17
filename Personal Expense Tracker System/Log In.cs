@@ -1,4 +1,4 @@
-namespace Personal_Expense_Tracker_System
+﻿namespace Personal_Expense_Tracker_System
 {
     public partial class Form1 : Form
     {
@@ -7,10 +7,26 @@ namespace Personal_Expense_Tracker_System
             InitializeComponent();
             txtPassword.UseSystemPasswordChar = true;
 
+            // Show a warning when Caps Lock is enabled while typing the password.
+            lblCapsLock = new Label();
+            lblCapsLock.AutoSize = true;
+            lblCapsLock.Text = "Caps Lock is ON";
+            lblCapsLock.ForeColor = Color.DarkOrange;
+            lblCapsLock.Font = new Font("Perpetua", 10F, FontStyle.Bold);
+            lblCapsLock.Location = new Point(113, 402);
+            lblCapsLock.Visible = false;
+            Controls.Add(lblCapsLock);
+
+            txtPassword.KeyDown += txtPassword_KeyDown;
+            txtPassword.KeyUp += txtPassword_KeyUp;
+            txtPassword.Enter += txtPassword_Enter;
+
             btnLogin.Click += btnLogin_Click;
             btnCancel.Click += btnCancel_Click;
             lnkSignUp.LinkClicked += lnkSignUp_LinkClicked;
         }
+
+        private Label lblCapsLock;
 
         private void label2_Click(object sender, EventArgs e) { }
         private void textBox1_TextChanged(object sender, EventArgs e) { }
@@ -38,6 +54,13 @@ namespace Personal_Expense_Tracker_System
                 {
                     MessageBox.Show("Incorrect username or password.",
                         "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                    // Clear only the password so the user can retry their login.
+                    txtPassword.Clear();
+                    chkShow.Checked = false;
+                    txtPassword.UseSystemPasswordChar = true;
+                    UpdateCapsLockWarning();
+                    txtPassword.Focus();
                     return;
                 }
 
@@ -58,7 +81,33 @@ namespace Personal_Expense_Tracker_System
             txtUsername.Clear();
             txtPassword.Clear();
             chkShow.Checked = false;
+            txtPassword.UseSystemPasswordChar = true;
+            UpdateCapsLockWarning();
             txtUsername.Focus();
+        }
+
+
+        private void txtPassword_KeyDown(object sender, KeyEventArgs e)
+        {
+            UpdateCapsLockWarning();
+        }
+
+        private void txtPassword_KeyUp(object sender, KeyEventArgs e)
+        {
+            UpdateCapsLockWarning();
+        }
+
+        private void txtPassword_Enter(object sender, EventArgs e)
+        {
+            UpdateCapsLockWarning();
+        }
+
+        private void UpdateCapsLockWarning()
+        {
+            if (lblCapsLock != null)
+            {
+                lblCapsLock.Visible = Control.IsKeyLocked(Keys.CapsLock);
+            }
         }
 
         private void lnkSignUp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

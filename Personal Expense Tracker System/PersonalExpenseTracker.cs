@@ -18,6 +18,25 @@ namespace Personal_Expense_Tracker_System
 
             currentUsername = username;
 
+            // Load the available expense categories into the existing combo box.
+            cmbCategory.Items.Clear();
+            cmbCategory.Items.AddRange(new object[]
+            {
+                "Food",
+                "Transportation",
+                "Bills",
+                "Shopping",
+                "Health",
+                "Education",
+                "Entertainment",
+                "Personal Care",
+                "Household",
+                "Other"
+            });
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDown;
+            cmbCategory.SelectedIndex = -1;
+            cmbCategory.Text = "";
+
 
             btnAdd.Click += btnAdd_Click;
             btnUpdate.Click += btnUpdate_Click;

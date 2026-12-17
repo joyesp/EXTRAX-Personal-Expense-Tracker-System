@@ -7,8 +7,13 @@ namespace Personal_Expense_Tracker_System
     {
         private readonly string currentUsername;
 
+        private List<ExpenseRecord> allExpenses =
+            new List<ExpenseRecord>();
+
         private List<ExpenseRecord> displayedExpenses =
             new List<ExpenseRecord>();
+
+        private TextBox txtSearch;
 
         public PersonalExpenseTracker() : this("Guest") { }
 
@@ -17,6 +22,23 @@ namespace Personal_Expense_Tracker_System
             InitializeComponent();
 
             currentUsername = username;
+
+            // Add the search box above the saved expenses list.
+            txtSearch = new TextBox();
+            txtSearch.Location = new Point(375, 85);
+            txtSearch.Size = new Size(650, 30);
+            txtSearch.Font = new Font("Yu Gothic", 10F);
+            txtSearch.BackColor = Color.White;
+            txtSearch.ForeColor = Color.DarkBlue;
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.PlaceholderText = "Search by expense name or category...";
+            Controls.Add(txtSearch);
+
+            // Move the expense list down to make room for the search box.
+            lstExpenses.Location = new Point(375, 125);
+            lstExpenses.Size = new Size(650, 378);
+
+            txtSearch.TextChanged += txtSearch_TextChanged;
 
             // Load the available expense categories into the existing combo box.
             cmbCategory.Items.Clear();
@@ -269,31 +291,23 @@ namespace Personal_Expense_Tracker_System
         {
             try
             {
-                displayedExpenses =
+                allExpenses =
                     TrackerDataStore.GetExpenses(currentUsername);
-
-                lstExpenses.Items.Clear();
 
                 decimal totalAmount = 0;
 
-                foreach (ExpenseRecord expense in displayedExpenses)
+                foreach (ExpenseRecord expense in allExpenses)
                 {
-                    string expenseText =
-                        expense.Name +
-                        " | ₱" + expense.Amount.ToString("N2") +
-                        " | " + expense.Category +
-                        " | " + expense.Date.ToString("MMM dd, yyyy");
-
-                    lstExpenses.Items.Add(expenseText);
-
                     totalAmount += expense.Amount;
                 }
 
                 lblExpenseCount.Text =
-                    "Total Expenses: " + displayedExpenses.Count;
+                    "Total Expenses: " + allExpenses.Count;
 
                 lblTotalAmount.Text =
                     "Total Amount: ₱" + totalAmount.ToString("N2");
+
+                DisplayExpenses();
             }
             catch (Exception ex)
             {
@@ -302,6 +316,40 @@ namespace Personal_Expense_Tracker_System
         }
 
        
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            DisplayExpenses();
+        }
+
+        private void DisplayExpenses()
+        {
+            string searchText = txtSearch.Text.Trim();
+
+            displayedExpenses = allExpenses
+                .Where(expense =>
+                    expense.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                    expense.Category.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            lstExpenses.Items.Clear();
+
+            foreach (ExpenseRecord expense in displayedExpenses)
+            {
+                string expenseText =
+                    expense.Name +
+                    " | ₱" + expense.Amount.ToString("N2") +
+                    " | " + expense.Category +
+                    " | " + expense.Date.ToString("MMM dd, yyyy");
+
+                lstExpenses.Items.Add(expenseText);
+            }
+
+            if (displayedExpenses.Count == 0 && searchText != "")
+            {
+                lstExpenses.Items.Add("No matching expenses found.");
+            }
+        }
+
         private void lstExpenses_SelectedIndexChanged(
             object sender, EventArgs e)
         {

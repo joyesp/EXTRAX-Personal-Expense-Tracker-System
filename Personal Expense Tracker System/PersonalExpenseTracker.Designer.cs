@@ -84,17 +84,17 @@ namespace Personal_Expense_Tracker_System
             // CLOSE BUTTON
             btnClose.BackColor = Color.DarkBlue;
             btnClose.FlatStyle = FlatStyle.Popup;
-            btnClose.Font = new Font("Perpetua", 10.2F, FontStyle.Bold);
+            btnClose.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnClose.ForeColor = SystemColors.Control;
             btnClose.Location = new Point(1025, 3);
             btnClose.Size = new Size(32, 29);
             btnClose.Name = "btnClose";
-            btnClose.Text = "x";
+            btnClose.Text = "X";
 
             // MINIMIZE BUTTON
             btnMinimize.BackColor = Color.DarkBlue;
             btnMinimize.FlatStyle = FlatStyle.Popup;
-            btnMinimize.Font = new Font("Perpetua", 10.2F, FontStyle.Bold);
+            btnMinimize.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnMinimize.ForeColor = SystemColors.Control;
             btnMinimize.Location = new Point(960, 3);
             btnMinimize.Size = new Size(32, 29);
@@ -103,7 +103,8 @@ namespace Personal_Expense_Tracker_System
 
             // APP TITLE
             lblAppTitle.AutoSize = true;
-            lblAppTitle.Font = new Font("Perpetua", 10.8F, FontStyle.Bold);
+            lblAppTitle.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
             lblAppTitle.ForeColor = SystemColors.Control;
             lblAppTitle.Location = new Point(12, 9);
             lblAppTitle.Name = "lblAppTitle";
@@ -134,7 +135,8 @@ namespace Personal_Expense_Tracker_System
             // CLEAR BUTTON
             btnClear.BackColor = Color.DarkViolet;
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Yu Gothic", 9F, FontStyle.Bold);
+            btnClear.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             btnClear.ForeColor = Color.White;
             btnClear.Location = new Point(195, 481);
             btnClear.Size = new Size(79, 42);
@@ -144,7 +146,8 @@ namespace Personal_Expense_Tracker_System
             // DELETE BUTTON
             btnDelete.BackColor = Color.Red;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Yu Gothic", 9F, FontStyle.Bold);
+            btnDelete.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             btnDelete.ForeColor = Color.White;
             btnDelete.Location = new Point(109, 481);
             btnDelete.Size = new Size(79, 42);
@@ -154,7 +157,8 @@ namespace Personal_Expense_Tracker_System
             // UPDATE BUTTON
             btnUpdate.BackColor = SystemColors.Control;
             btnUpdate.FlatStyle = FlatStyle.Flat;
-            btnUpdate.Font = new Font("Yu Gothic", 9F, FontStyle.Bold);
+            btnUpdate.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             btnUpdate.Location = new Point(24, 481);
             btnUpdate.Size = new Size(79, 42);
             btnUpdate.Name = "btnUpdate";
@@ -163,7 +167,8 @@ namespace Personal_Expense_Tracker_System
             // ADD BUTTON
             btnAdd.BackColor = Color.Gold;
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Yu Gothic", 10F);
+            btnAdd.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
             btnAdd.ForeColor = Color.Black;
             btnAdd.Location = new Point(24, 427);
             btnAdd.Size = new Size(250, 48);
@@ -173,13 +178,15 @@ namespace Personal_Expense_Tracker_System
             // CATEGORY
             cmbCategory.BackColor = Color.MidnightBlue;
             cmbCategory.FlatStyle = FlatStyle.Flat;
+            cmbCategory.Font = new Font("Segoe UI", 9F);
             cmbCategory.ForeColor = Color.WhiteSmoke;
             cmbCategory.Location = new Point(24, 285);
             cmbCategory.Size = new Size(250, 28);
             cmbCategory.Name = "cmbCategory";
 
             // DATE
-            dtpDate.CalendarFont = new Font("Tempus Sans ITC", 9F);
+            dtpDate.CalendarFont = new Font("Segoe UI", 9F);
+            dtpDate.Font = new Font("Segoe UI", 9F);
             dtpDate.Location = new Point(24, 372);
             dtpDate.Size = new Size(250, 27);
             dtpDate.Name = "dtpDate";
@@ -187,7 +194,8 @@ namespace Personal_Expense_Tracker_System
 
             // DATE LABEL
             lblDate.AutoSize = true;
-            lblDate.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblDate.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             lblDate.ForeColor = Color.White;
             lblDate.Location = new Point(24, 352);
             lblDate.Name = "lblDate";
@@ -196,7 +204,8 @@ namespace Personal_Expense_Tracker_System
 
             // CATEGORY LABEL
             lblCategory.AutoSize = true;
-            lblCategory.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblCategory.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             lblCategory.ForeColor = Color.White;
             lblCategory.Location = new Point(24, 265);
             lblCategory.Name = "lblCategory";
@@ -205,6 +214,7 @@ namespace Personal_Expense_Tracker_System
             // AMOUNT
             txtAmount.BackColor = Color.MidnightBlue;
             txtAmount.BorderStyle = BorderStyle.FixedSingle;
+            txtAmount.Font = new Font("Segoe UI", 9F);
             txtAmount.ForeColor = Color.WhiteSmoke;
             txtAmount.Location = new Point(24, 203);
             txtAmount.Size = new Size(250, 27);
@@ -212,7 +222,8 @@ namespace Personal_Expense_Tracker_System
 
             // AMOUNT LABEL
             lblAmount.AutoSize = true;
-            lblAmount.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblAmount.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             lblAmount.ForeColor = Color.White;
             lblAmount.Location = new Point(24, 183);
             lblAmount.Name = "lblAmount";
@@ -221,6 +232,7 @@ namespace Personal_Expense_Tracker_System
             // EXPENSE NAME
             txtName.BackColor = Color.MidnightBlue;
             txtName.BorderStyle = BorderStyle.FixedSingle;
+            txtName.Font = new Font("Segoe UI", 9F);
             txtName.ForeColor = Color.WhiteSmoke;
             txtName.Location = new Point(24, 120);
             txtName.Size = new Size(250, 27);
@@ -228,7 +240,8 @@ namespace Personal_Expense_Tracker_System
 
             // NAME LABEL
             lblName.AutoSize = true;
-            lblName.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblName.Font =
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             lblName.ForeColor = Color.White;
             lblName.Location = new Point(24, 100);
             lblName.Name = "lblName";
@@ -236,7 +249,8 @@ namespace Personal_Expense_Tracker_System
 
             // SECTION LABEL
             lblSection.AutoSize = true;
-            lblSection.Font = new Font("Yu Gothic", 12F, FontStyle.Bold);
+            lblSection.Font =
+                new Font("Segoe UI", 12F, FontStyle.Bold);
             lblSection.ForeColor = Color.Gold;
             lblSection.Location = new Point(54, 27);
             lblSection.Name = "lblSection";
@@ -245,7 +259,8 @@ namespace Personal_Expense_Tracker_System
 
             // SAVED EXPENSES LABEL
             lblExpenseRecords.AutoSize = true;
-            lblExpenseRecords.Font = new Font("Yu Gothic", 12F, FontStyle.Bold);
+            lblExpenseRecords.Font =
+                new Font("Segoe UI", 12F, FontStyle.Bold);
             lblExpenseRecords.ForeColor = Color.DarkBlue;
             lblExpenseRecords.Location = new Point(25, 55);
             lblExpenseRecords.Name = "lblExpenseRecords";
@@ -292,7 +307,7 @@ namespace Personal_Expense_Tracker_System
                 Color.White;
 
             dgvExpenses.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Yu Gothic", 9F, FontStyle.Bold);
+                new Font("Segoe UI", 9F, FontStyle.Bold);
 
             dgvExpenses.ColumnHeadersDefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
@@ -300,6 +315,7 @@ namespace Personal_Expense_Tracker_System
             // CELL STYLE
             dgvExpenses.DefaultCellStyle.BackColor = Color.White;
             dgvExpenses.DefaultCellStyle.ForeColor = Color.DarkBlue;
+
             dgvExpenses.DefaultCellStyle.SelectionBackColor =
                 Color.LightSteelBlue;
 
@@ -307,7 +323,7 @@ namespace Personal_Expense_Tracker_System
                 Color.DarkBlue;
 
             dgvExpenses.DefaultCellStyle.Font =
-                new Font("Yu Gothic", 9F);
+                new Font("Segoe UI", 9F);
 
             dgvExpenses.DefaultCellStyle.Padding =
                 new Padding(5, 0, 5, 0);
@@ -354,8 +370,7 @@ namespace Personal_Expense_Tracker_System
             // TOTAL EXPENSES
             lblExpenseCount.AutoSize = true;
             lblExpenseCount.Font =
-                new Font("Yu Gothic", 9F, FontStyle.Bold);
-
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             lblExpenseCount.ForeColor = Color.DarkBlue;
             lblExpenseCount.Location = new Point(12, 7);
             lblExpenseCount.Name = "lblExpenseCount";
@@ -364,8 +379,7 @@ namespace Personal_Expense_Tracker_System
             // TOTAL AMOUNT
             lblTotalAmount.AutoSize = true;
             lblTotalAmount.Font =
-                new Font("Yu Gothic", 9F, FontStyle.Bold);
-
+                new Font("Segoe UI", 9F, FontStyle.Bold);
             lblTotalAmount.ForeColor = Color.DarkBlue;
             lblTotalAmount.Location = new Point(12, 34);
             lblTotalAmount.Name = "lblTotalAmount";
@@ -377,6 +391,7 @@ namespace Personal_Expense_Tracker_System
             // FORM SETTINGS
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Font = new Font("Segoe UI", 9F);
 
             ClientSize = new Size(1067, 640);
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -54,7 +55,7 @@ namespace Personal_Expense_Tracker_System
             txtSearch = new TextBox();
             txtSearch.Location = new Point(25, 85);
             txtSearch.Size = new Size(650, 30);
-            txtSearch.Font = new Font("Yu Gothic", 10F);
+            txtSearch.Font = new Font("Segoe UI", 9.5F);
             txtSearch.BackColor = Color.White;
             txtSearch.ForeColor = Color.DarkBlue;
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
@@ -65,9 +66,9 @@ namespace Personal_Expense_Tracker_System
 
             // DATE FILTER
             cmbDateFilter = new ComboBox();
-            cmbDateFilter.Location = new Point(375, 124);
-            cmbDateFilter.Size = new Size(180, 28);
-            cmbDateFilter.Font = new Font("Yu Gothic", 9F);
+            cmbDateFilter.Location = new Point(25, 124);
+            cmbDateFilter.Size = new Size(170, 28);
+            cmbDateFilter.Font = new Font("Segoe UI", 9F);
             cmbDateFilter.DropDownStyle =
                 ComboBoxStyle.DropDownList;
 
@@ -87,16 +88,18 @@ namespace Personal_Expense_Tracker_System
             // FROM DATE
             lblFromDate = new Label();
             lblFromDate.Text = "From:";
-            lblFromDate.Location = new Point(570, 128);
+            lblFromDate.Location = new Point(210, 130);
             lblFromDate.AutoSize = true;
-            lblFromDate.Font = new Font("Yu Gothic", 9F);
+            lblFromDate.Font = new Font("Segoe UI", 9F);
+            lblFromDate.ForeColor = Color.DarkBlue;
             lblFromDate.Visible = false;
 
             Controls.Add(lblFromDate);
 
             dtpFilterFrom = new DateTimePicker();
-            dtpFilterFrom.Location = new Point(620, 124);
-            dtpFilterFrom.Size = new Size(130, 25);
+            dtpFilterFrom.Location = new Point(252, 124);
+            dtpFilterFrom.Size = new Size(125, 27);
+            dtpFilterFrom.Font = new Font("Segoe UI", 9F);
             dtpFilterFrom.Format = DateTimePickerFormat.Short;
             dtpFilterFrom.Value = DateTime.Today;
             dtpFilterFrom.Visible = false;
@@ -106,16 +109,18 @@ namespace Personal_Expense_Tracker_System
             // TO DATE
             lblToDate = new Label();
             lblToDate.Text = "To:";
-            lblToDate.Location = new Point(760, 128);
+            lblToDate.Location = new Point(390, 130);
             lblToDate.AutoSize = true;
-            lblToDate.Font = new Font("Yu Gothic", 9F);
+            lblToDate.Font = new Font("Segoe UI", 9F);
+            lblToDate.ForeColor = Color.DarkBlue;
             lblToDate.Visible = false;
 
             Controls.Add(lblToDate);
 
             dtpFilterTo = new DateTimePicker();
-            dtpFilterTo.Location = new Point(790, 124);
-            dtpFilterTo.Size = new Size(130, 25);
+            dtpFilterTo.Location = new Point(420, 124);
+            dtpFilterTo.Size = new Size(125, 27);
+            dtpFilterTo.Font = new Font("Segoe UI", 9F);
             dtpFilterTo.Format = DateTimePickerFormat.Short;
             dtpFilterTo.Value = DateTime.Today;
             dtpFilterTo.Visible = false;

@@ -31,6 +31,12 @@ namespace Personal_Expense_Tracker_System
         {
             InitializeComponent();
 
+            foreach (DataGridViewColumn column in dgvExpenses.Columns)
+            {
+                column.HeaderCell.Style.Alignment =
+                    DataGridViewContentAlignment.MiddleCenter;
+            }
+
             currentUsername = username;
 
             // DATA GRID VIEW SETTINGS

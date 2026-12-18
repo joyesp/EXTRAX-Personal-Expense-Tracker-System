@@ -21,51 +21,47 @@ namespace Personal_Expense_Tracker_System
 
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pnlTitleBar = new Panel();
             panel2 = new Panel();
             btnClose = new Button();
             btnMinimize = new Button();
             lblAppTitle = new Label();
-
             panel3 = new Panel();
             btnClear = new Button();
             btnDelete = new Button();
             btnUpdate = new Button();
             btnAdd = new Button();
-
             cmbCategory = new ComboBox();
             dtpDate = new DateTimePicker();
             lblDate = new Label();
             lblCategory = new Label();
-
             txtAmount = new TextBox();
             lblAmount = new Label();
-
             txtName = new TextBox();
             lblName = new Label();
             lblSection = new Label();
-
-            backgroundWorker1 =
-                new System.ComponentModel.BackgroundWorker();
-
-            backgroundWorker2 =
-                new System.ComponentModel.BackgroundWorker();
-
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
             lblExpenseRecords = new Label();
             dgvExpenses = new DataGridView();
             lblExpenseCount = new Label();
             lblTotalAmount = new Label();
             pnlSummary = new Panel();
-
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
             pnlTitleBar.SuspendLayout();
             panel3.SuspendLayout();
-
-            ((System.ComponentModel.ISupportInitialize)dgvExpenses)
-                .BeginInit();
-
+            ((System.ComponentModel.ISupportInitialize)dgvExpenses).BeginInit();
+            pnlSummary.SuspendLayout();
             SuspendLayout();
-
-            // TITLE BAR
+            // 
+            // pnlTitleBar
+            // 
             pnlTitleBar.BackColor = Color.DarkBlue;
             pnlTitleBar.Controls.Add(panel2);
             pnlTitleBar.Controls.Add(btnClose);
@@ -74,46 +70,57 @@ namespace Personal_Expense_Tracker_System
             pnlTitleBar.Location = new Point(0, 0);
             pnlTitleBar.Name = "pnlTitleBar";
             pnlTitleBar.Size = new Size(1071, 36);
-
-            // PANEL 2
+            pnlTitleBar.TabIndex = 4;
+            // 
+            // panel2
+            // 
             panel2.Location = new Point(12, 33);
             panel2.Name = "panel2";
             panel2.Size = new Size(320, 560);
+            panel2.TabIndex = 0;
             panel2.Paint += panel2_Paint;
-
-            // CLOSE BUTTON
+            // 
+            // btnClose
+            // 
             btnClose.BackColor = Color.DarkBlue;
             btnClose.FlatStyle = FlatStyle.Popup;
             btnClose.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnClose.ForeColor = SystemColors.Control;
             btnClose.Location = new Point(1025, 3);
-            btnClose.Size = new Size(32, 29);
             btnClose.Name = "btnClose";
+            btnClose.Size = new Size(32, 29);
+            btnClose.TabIndex = 1;
             btnClose.Text = "X";
-
-            // MINIMIZE BUTTON
+            btnClose.UseVisualStyleBackColor = false;
+            // 
+            // btnMinimize
+            // 
             btnMinimize.BackColor = Color.DarkBlue;
             btnMinimize.FlatStyle = FlatStyle.Popup;
             btnMinimize.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnMinimize.ForeColor = SystemColors.Control;
-            btnMinimize.Location = new Point(960, 3);
-            btnMinimize.Size = new Size(32, 29);
+            btnMinimize.Location = new Point(987, 3);
             btnMinimize.Name = "btnMinimize";
+            btnMinimize.Size = new Size(32, 29);
+            btnMinimize.TabIndex = 2;
             btnMinimize.Text = "-";
-
-            // APP TITLE
+            btnMinimize.UseVisualStyleBackColor = false;
+            // 
+            // lblAppTitle
+            // 
             lblAppTitle.AutoSize = true;
-            lblAppTitle.Font =
-                new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblAppTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblAppTitle.ForeColor = SystemColors.Control;
-            lblAppTitle.Location = new Point(12, 9);
+            lblAppTitle.Location = new Point(12, 6);
             lblAppTitle.Name = "lblAppTitle";
+            lblAppTitle.Size = new Size(209, 23);
+            lblAppTitle.TabIndex = 3;
             lblAppTitle.Text = "Personal Expense Tracker";
-
-            // EXPENSE DETAILS PANEL
-            panel3.BackColor = Color.DarkBlue;
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.Navy;
             panel3.BorderStyle = BorderStyle.Fixed3D;
-
             panel3.Controls.Add(btnClear);
             panel3.Controls.Add(btnDelete);
             panel3.Controls.Add(btnUpdate);
@@ -127,296 +134,302 @@ namespace Personal_Expense_Tracker_System
             panel3.Controls.Add(txtName);
             panel3.Controls.Add(lblName);
             panel3.Controls.Add(lblSection);
-
             panel3.Location = new Point(722, 56);
             panel3.Name = "panel3";
             panel3.Size = new Size(320, 560);
-
-            // CLEAR BUTTON
-            btnClear.BackColor = Color.DarkViolet;
+            panel3.TabIndex = 3;
+            // 
+            // btnClear
+            // 
+            btnClear.BackColor = Color.FromArgb(32, 40, 88);
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnClear.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnClear.ForeColor = Color.White;
             btnClear.Location = new Point(195, 481);
-            btnClear.Size = new Size(79, 42);
             btnClear.Name = "btnClear";
+            btnClear.Size = new Size(79, 42);
+            btnClear.TabIndex = 0;
             btnClear.Text = "Clear";
-
-            // DELETE BUTTON
+            btnClear.UseVisualStyleBackColor = false;
+            // 
+            // btnDelete
+            // 
             btnDelete.BackColor = Color.Red;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnDelete.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnDelete.ForeColor = Color.White;
             btnDelete.Location = new Point(109, 481);
-            btnDelete.Size = new Size(79, 42);
             btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(79, 42);
+            btnDelete.TabIndex = 1;
             btnDelete.Text = "Delete";
-
-            // UPDATE BUTTON
+            btnDelete.UseVisualStyleBackColor = false;
+            // 
+            // btnUpdate
+            // 
             btnUpdate.BackColor = SystemColors.Control;
             btnUpdate.FlatStyle = FlatStyle.Flat;
-            btnUpdate.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnUpdate.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnUpdate.Location = new Point(24, 481);
-            btnUpdate.Size = new Size(79, 42);
             btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(79, 42);
+            btnUpdate.TabIndex = 2;
             btnUpdate.Text = "Update";
-
-            // ADD BUTTON
+            btnUpdate.UseVisualStyleBackColor = false;
+            // 
+            // btnAdd
+            // 
             btnAdd.BackColor = Color.Gold;
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font =
-                new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnAdd.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnAdd.ForeColor = Color.Black;
             btnAdd.Location = new Point(24, 427);
-            btnAdd.Size = new Size(250, 48);
             btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(250, 48);
+            btnAdd.TabIndex = 3;
             btnAdd.Text = "+ Add Expense";
-
-            // CATEGORY
+            btnAdd.UseVisualStyleBackColor = false;
+            // 
+            // cmbCategory
+            // 
             cmbCategory.BackColor = Color.MidnightBlue;
             cmbCategory.FlatStyle = FlatStyle.Flat;
             cmbCategory.Font = new Font("Segoe UI", 9F);
             cmbCategory.ForeColor = Color.WhiteSmoke;
             cmbCategory.Location = new Point(24, 285);
-            cmbCategory.Size = new Size(250, 28);
             cmbCategory.Name = "cmbCategory";
-
-            // DATE
+            cmbCategory.Size = new Size(250, 28);
+            cmbCategory.TabIndex = 4;
+            // 
+            // dtpDate
+            // 
             dtpDate.CalendarFont = new Font("Segoe UI", 9F);
             dtpDate.Font = new Font("Segoe UI", 9F);
             dtpDate.Location = new Point(24, 372);
-            dtpDate.Size = new Size(250, 27);
             dtpDate.Name = "dtpDate";
+            dtpDate.Size = new Size(250, 27);
+            dtpDate.TabIndex = 5;
             dtpDate.VisualStylesMode = VisualStylesMode.Classic;
-
-            // DATE LABEL
+            // 
+            // lblDate
+            // 
             lblDate.AutoSize = true;
-            lblDate.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDate.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblDate.ForeColor = Color.White;
             lblDate.Location = new Point(24, 352);
             lblDate.Name = "lblDate";
+            lblDate.Size = new Size(42, 20);
+            lblDate.TabIndex = 6;
             lblDate.Text = "Date";
             lblDate.Click += label6_Click;
-
-            // CATEGORY LABEL
+            // 
+            // lblCategory
+            // 
             lblCategory.AutoSize = true;
-            lblCategory.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblCategory.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblCategory.ForeColor = Color.White;
-            lblCategory.Location = new Point(24, 265);
+            lblCategory.Location = new Point(24, 262);
             lblCategory.Name = "lblCategory";
+            lblCategory.Size = new Size(73, 20);
+            lblCategory.TabIndex = 7;
             lblCategory.Text = "Category";
-
-            // AMOUNT
+            // 
+            // txtAmount
+            // 
             txtAmount.BackColor = Color.MidnightBlue;
             txtAmount.BorderStyle = BorderStyle.FixedSingle;
             txtAmount.Font = new Font("Segoe UI", 9F);
             txtAmount.ForeColor = Color.WhiteSmoke;
             txtAmount.Location = new Point(24, 203);
-            txtAmount.Size = new Size(250, 27);
             txtAmount.Name = "txtAmount";
-
-            // AMOUNT LABEL
+            txtAmount.Size = new Size(250, 27);
+            txtAmount.TabIndex = 8;
+            // 
+            // lblAmount
+            // 
             lblAmount.AutoSize = true;
-            lblAmount.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblAmount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblAmount.ForeColor = Color.White;
-            lblAmount.Location = new Point(24, 183);
+            lblAmount.Location = new Point(24, 180);
             lblAmount.Name = "lblAmount";
+            lblAmount.Size = new Size(93, 20);
+            lblAmount.TabIndex = 9;
             lblAmount.Text = "Amount (₱)";
-
-            // EXPENSE NAME
+            // 
+            // txtName
+            // 
             txtName.BackColor = Color.MidnightBlue;
             txtName.BorderStyle = BorderStyle.FixedSingle;
             txtName.Font = new Font("Segoe UI", 9F);
             txtName.ForeColor = Color.WhiteSmoke;
             txtName.Location = new Point(24, 120);
-            txtName.Size = new Size(250, 27);
             txtName.Name = "txtName";
-
-            // NAME LABEL
+            txtName.Size = new Size(250, 27);
+            txtName.TabIndex = 10;
+            // 
+            // lblName
+            // 
             lblName.AutoSize = true;
-            lblName.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblName.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblName.ForeColor = Color.White;
-            lblName.Location = new Point(24, 100);
+            lblName.Location = new Point(24, 97);
             lblName.Name = "lblName";
+            lblName.Size = new Size(112, 20);
+            lblName.TabIndex = 11;
             lblName.Text = "Expense Name";
-
-            // SECTION LABEL
+            // 
+            // lblSection
+            // 
             lblSection.AutoSize = true;
-            lblSection.Font =
-                new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblSection.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblSection.ForeColor = Color.Gold;
             lblSection.Location = new Point(54, 27);
             lblSection.Name = "lblSection";
+            lblSection.Size = new Size(181, 28);
+            lblSection.TabIndex = 12;
             lblSection.Text = "EXPENSE DETAILS";
             lblSection.Click += lblSection_Click;
-
-            // SAVED EXPENSES LABEL
+            // 
+            // lblExpenseRecords
+            // 
             lblExpenseRecords.AutoSize = true;
-            lblExpenseRecords.Font =
-                new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblExpenseRecords.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblExpenseRecords.ForeColor = Color.DarkBlue;
             lblExpenseRecords.Location = new Point(25, 55);
             lblExpenseRecords.Name = "lblExpenseRecords";
+            lblExpenseRecords.Size = new Size(177, 28);
+            lblExpenseRecords.TabIndex = 2;
             lblExpenseRecords.Text = "SAVED EXPENSES";
-
-            // DATA GRID VIEW
+            // 
+            // dgvExpenses
+            // 
             dgvExpenses.AllowUserToAddRows = false;
             dgvExpenses.AllowUserToDeleteRows = false;
             dgvExpenses.AllowUserToResizeColumns = false;
             dgvExpenses.AllowUserToResizeRows = false;
-            dgvExpenses.AllowUserToOrderColumns = false;
-
-            dgvExpenses.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
-
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(238, 243, 255);
+            dgvExpenses.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dgvExpenses.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvExpenses.BackgroundColor = Color.White;
             dgvExpenses.BorderStyle = BorderStyle.None;
-
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = Color.DarkBlue;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvExpenses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvExpenses.ColumnHeadersHeight = 40;
-            dgvExpenses.ColumnHeadersHeightSizeMode =
-                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
+            dgvExpenses.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvExpenses.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4 });
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.DarkBlue;
+            dataGridViewCellStyle6.Padding = new Padding(5, 0, 5, 0);
+            dataGridViewCellStyle6.SelectionBackColor = Color.LightSteelBlue;
+            dataGridViewCellStyle6.SelectionForeColor = Color.DarkBlue;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvExpenses.DefaultCellStyle = dataGridViewCellStyle6;
+            dgvExpenses.EditMode = DataGridViewEditMode.EditProgrammatically;
             dgvExpenses.EnableHeadersVisualStyles = false;
-            dgvExpenses.EditMode =
-                DataGridViewEditMode.EditProgrammatically;
-
             dgvExpenses.Location = new Point(25, 165);
+            dgvExpenses.MultiSelect = false;
             dgvExpenses.Name = "dgvExpenses";
             dgvExpenses.ReadOnly = true;
             dgvExpenses.RowHeadersVisible = false;
+            dgvExpenses.RowHeadersWidth = 51;
             dgvExpenses.RowTemplate.Height = 35;
-
-            dgvExpenses.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
-
-            dgvExpenses.MultiSelect = false;
+            dgvExpenses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvExpenses.Size = new Size(650, 350);
-
-            // HEADER STYLE
-            dgvExpenses.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.DarkBlue;
-
-            dgvExpenses.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.White;
-
-            dgvExpenses.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
-
-            dgvExpenses.ColumnHeadersDefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            // CELL STYLE
-            dgvExpenses.DefaultCellStyle.BackColor = Color.White;
-            dgvExpenses.DefaultCellStyle.ForeColor = Color.DarkBlue;
-
-            dgvExpenses.DefaultCellStyle.SelectionBackColor =
-                Color.LightSteelBlue;
-
-            dgvExpenses.DefaultCellStyle.SelectionForeColor =
-                Color.DarkBlue;
-
-            dgvExpenses.DefaultCellStyle.Font =
-                new Font("Segoe UI", 9F);
-
-            dgvExpenses.DefaultCellStyle.Padding =
-                new Padding(5, 0, 5, 0);
-
-            dgvExpenses.AlternatingRowsDefaultCellStyle.BackColor =
-                Color.FromArgb(238, 243, 255);
-
-            // COLUMNS
-            dgvExpenses.Columns.Add("Name", "Name");
-            dgvExpenses.Columns.Add("Amount", "Amount");
-            dgvExpenses.Columns.Add("Category", "Category");
-            dgvExpenses.Columns.Add("Date", "Date");
-
-            dgvExpenses.Columns["Name"].FillWeight = 30;
-            dgvExpenses.Columns["Amount"].FillWeight = 23;
-            dgvExpenses.Columns["Category"].FillWeight = 23;
-            dgvExpenses.Columns["Date"].FillWeight = 24;
-
-            dgvExpenses.Columns["Name"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
-
-            dgvExpenses.Columns["Amount"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            dgvExpenses.Columns["Category"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            dgvExpenses.Columns["Date"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            foreach (DataGridViewColumn column in dgvExpenses.Columns)
-            {
-                column.HeaderCell.Style.Alignment =
-                    DataGridViewContentAlignment.MiddleCenter;
-            }
-
-            // SUMMARY PANEL
-            pnlSummary.BackColor = Color.White;
-            pnlSummary.BorderStyle = BorderStyle.FixedSingle;
-            pnlSummary.Location = new Point(25, 530);
-            pnlSummary.Name = "pnlSummary";
-            pnlSummary.Size = new Size(650, 65);
-
-            // TOTAL EXPENSES
+            dgvExpenses.TabIndex = 1;
+            // 
+            // lblExpenseCount
+            // 
             lblExpenseCount.AutoSize = true;
-            lblExpenseCount.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblExpenseCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblExpenseCount.ForeColor = Color.DarkBlue;
             lblExpenseCount.Location = new Point(12, 7);
             lblExpenseCount.Name = "lblExpenseCount";
+            lblExpenseCount.Size = new Size(129, 20);
+            lblExpenseCount.TabIndex = 0;
             lblExpenseCount.Text = "Total Expenses: 0";
-
-            // TOTAL AMOUNT
+            // 
+            // lblTotalAmount
+            // 
             lblTotalAmount.AutoSize = true;
-            lblTotalAmount.Font =
-                new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTotalAmount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblTotalAmount.ForeColor = Color.DarkBlue;
             lblTotalAmount.Location = new Point(12, 34);
             lblTotalAmount.Name = "lblTotalAmount";
+            lblTotalAmount.Size = new Size(155, 20);
+            lblTotalAmount.TabIndex = 1;
             lblTotalAmount.Text = "Total Amount: ₱0.00";
-
+            // 
+            // pnlSummary
+            // 
+            pnlSummary.BackColor = Color.White;
+            pnlSummary.BorderStyle = BorderStyle.FixedSingle;
             pnlSummary.Controls.Add(lblExpenseCount);
             pnlSummary.Controls.Add(lblTotalAmount);
-
-            // FORM SETTINGS
+            pnlSummary.Location = new Point(25, 530);
+            pnlSummary.Name = "pnlSummary";
+            pnlSummary.Size = new Size(650, 65);
+            pnlSummary.TabIndex = 0;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.HeaderText = "Name";
+            dataGridViewTextBoxColumn1.MinimumWidth = 6;
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.HeaderText = "Amount";
+            dataGridViewTextBoxColumn2.MinimumWidth = 6;
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Category";
+            dataGridViewTextBoxColumn3.MinimumWidth = 6;
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.HeaderText = "Date";
+            dataGridViewTextBoxColumn4.MinimumWidth = 6;
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.ReadOnly = true;
+            // 
+            // PersonalExpenseTracker
+            // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            Font = new Font("Segoe UI", 9F);
-
             ClientSize = new Size(1067, 640);
-
             Controls.Add(pnlSummary);
             Controls.Add(dgvExpenses);
             Controls.Add(lblExpenseRecords);
             Controls.Add(panel3);
             Controls.Add(pnlTitleBar);
-
+            Font = new Font("Segoe UI", 9F);
             FormBorderStyle = FormBorderStyle.None;
+            MaximizeBox = false;
             Name = "PersonalExpenseTracker";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "PersonalExpenseTracker";
-
             Load += PersonalExpenseTracker_Load;
-
             pnlTitleBar.ResumeLayout(false);
             pnlTitleBar.PerformLayout();
-
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
-
-            ((System.ComponentModel.ISupportInitialize)dgvExpenses)
-                .EndInit();
-
+            ((System.ComponentModel.ISupportInitialize)dgvExpenses).EndInit();
+            pnlSummary.ResumeLayout(false);
+            pnlSummary.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -451,5 +464,9 @@ namespace Personal_Expense_Tracker_System
         private Label lblExpenseCount;
         private Label lblTotalAmount;
         private Panel pnlSummary;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
     }
 }

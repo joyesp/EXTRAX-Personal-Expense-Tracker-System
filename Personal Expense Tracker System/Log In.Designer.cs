@@ -1,4 +1,4 @@
-﻿namespace Personal_Expense_Tracker_System
+namespace Personal_Expense_Tracker_System
 {
     partial class Form1
     {
@@ -50,7 +50,7 @@
             lblUsername.Name = "lblUsername";
             lblUsername.Size = new Size(88, 23);
             lblUsername.TabIndex = 1;
-            lblUsername.Text = "Username:";
+            lblUsername.Text = "Email:";
             // 
             // txtUsername
             // 

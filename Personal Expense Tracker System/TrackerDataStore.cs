@@ -1,4 +1,4 @@
-﻿
+
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -136,14 +136,17 @@ namespace Personal_Expense_Tracker_System
 
        
         public static bool ValidateLogin(
-            string username,
-            string password)
+            string email,
+            string password,
+            out string username)
         {
             lock (FileLock)
             {
+                username = "";
+
                 TrackerUser? user = LoadData().Users.FirstOrDefault(item =>
-                    item.Username.Equals(
-                        username.Trim(),
+                    item.Email.Equals(
+                        email.Trim(),
                         StringComparison.OrdinalIgnoreCase));
 
                 if (user == null)
@@ -159,8 +162,13 @@ namespace Personal_Expense_Tracker_System
                     Convert.FromBase64String(
                         CreatePasswordHash(password, salt));
 
-                return CryptographicOperations.FixedTimeEquals(
+                bool isValid = CryptographicOperations.FixedTimeEquals(
                     storedHash, enteredHash);
+
+                if (isValid)
+                    username = user.Username;
+
+                return isValid;
             }
         }
 

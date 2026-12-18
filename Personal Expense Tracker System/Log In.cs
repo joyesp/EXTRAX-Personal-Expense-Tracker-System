@@ -1,4 +1,4 @@
-﻿namespace Personal_Expense_Tracker_System
+namespace Personal_Expense_Tracker_System
 {
     public partial class Form1 : Form
     {
@@ -38,19 +38,19 @@
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string username = txtUsername.Text.Trim();
+            string email = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Please enter your username and password.",
+                MessageBox.Show("Please enter your email and password.",
                     "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             try
             {
-                if (!TrackerDataStore.ValidateLogin(username, password))
+                if (!TrackerDataStore.ValidateLogin(email, password, out string username))
                 {
                     MessageBox.Show("Incorrect username or password.",
                         "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);

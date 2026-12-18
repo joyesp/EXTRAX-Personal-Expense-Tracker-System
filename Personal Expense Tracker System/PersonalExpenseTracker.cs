@@ -52,7 +52,7 @@ namespace Personal_Expense_Tracker_System
 
             // SEARCH BOX
             txtSearch = new TextBox();
-            txtSearch.Location = new Point(375, 85);
+            txtSearch.Location = new Point(25, 85);
             txtSearch.Size = new Size(650, 30);
             txtSearch.Font = new Font("Yu Gothic", 10F);
             txtSearch.BackColor = Color.White;

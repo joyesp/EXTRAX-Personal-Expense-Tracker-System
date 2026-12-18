@@ -1,4 +1,8 @@
 
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
 namespace Personal_Expense_Tracker_System
 {
     partial class PersonalExpenseTracker
@@ -22,33 +26,46 @@ namespace Personal_Expense_Tracker_System
             btnClose = new Button();
             btnMinimize = new Button();
             lblAppTitle = new Label();
+
             panel3 = new Panel();
             btnClear = new Button();
             btnDelete = new Button();
             btnUpdate = new Button();
             btnAdd = new Button();
+
             cmbCategory = new ComboBox();
             dtpDate = new DateTimePicker();
             lblDate = new Label();
             lblCategory = new Label();
+
             txtAmount = new TextBox();
             lblAmount = new Label();
+
             txtName = new TextBox();
             lblName = new Label();
             lblSection = new Label();
-            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
+
+            backgroundWorker1 =
+                new System.ComponentModel.BackgroundWorker();
+
+            backgroundWorker2 =
+                new System.ComponentModel.BackgroundWorker();
+
             lblExpenseRecords = new Label();
             dgvExpenses = new DataGridView();
             lblExpenseCount = new Label();
             lblTotalAmount = new Label();
+            pnlSummary = new Panel();
 
             pnlTitleBar.SuspendLayout();
             panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvExpenses).BeginInit();
+
+            ((System.ComponentModel.ISupportInitialize)dgvExpenses)
+                .BeginInit();
+
             SuspendLayout();
 
-            // pnlTitleBar
+            // TITLE BAR
             pnlTitleBar.BackColor = Color.DarkBlue;
             pnlTitleBar.Controls.Add(panel2);
             pnlTitleBar.Controls.Add(btnClose);
@@ -57,52 +74,45 @@ namespace Personal_Expense_Tracker_System
             pnlTitleBar.Location = new Point(0, 0);
             pnlTitleBar.Name = "pnlTitleBar";
             pnlTitleBar.Size = new Size(1071, 36);
-            pnlTitleBar.TabIndex = 0;
 
-            // panel2
+            // PANEL 2
             panel2.Location = new Point(12, 33);
             panel2.Name = "panel2";
             panel2.Size = new Size(320, 560);
-            panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
 
-            // btnClose
+            // CLOSE BUTTON
             btnClose.BackColor = Color.DarkBlue;
             btnClose.FlatStyle = FlatStyle.Popup;
-            btnClose.Font = new Font("Perpetua", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClose.Font = new Font("Perpetua", 10.2F, FontStyle.Bold);
             btnClose.ForeColor = SystemColors.Control;
             btnClose.Location = new Point(1025, 3);
-            btnClose.Name = "btnClose";
             btnClose.Size = new Size(32, 29);
-            btnClose.TabIndex = 2;
+            btnClose.Name = "btnClose";
             btnClose.Text = "x";
-            btnClose.UseVisualStyleBackColor = false;
 
-            // btnMinimize
+            // MINIMIZE BUTTON
             btnMinimize.BackColor = Color.DarkBlue;
             btnMinimize.FlatStyle = FlatStyle.Popup;
-            btnMinimize.Font = new Font("Perpetua", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMinimize.Font = new Font("Perpetua", 10.2F, FontStyle.Bold);
             btnMinimize.ForeColor = SystemColors.Control;
             btnMinimize.Location = new Point(960, 3);
-            btnMinimize.Name = "btnMinimize";
             btnMinimize.Size = new Size(32, 29);
-            btnMinimize.TabIndex = 1;
+            btnMinimize.Name = "btnMinimize";
             btnMinimize.Text = "-";
-            btnMinimize.UseVisualStyleBackColor = false;
 
-            // lblAppTitle
+            // APP TITLE
             lblAppTitle.AutoSize = true;
-            lblAppTitle.Font = new Font("Perpetua", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAppTitle.Font = new Font("Perpetua", 10.8F, FontStyle.Bold);
             lblAppTitle.ForeColor = SystemColors.Control;
             lblAppTitle.Location = new Point(12, 9);
             lblAppTitle.Name = "lblAppTitle";
-            lblAppTitle.Size = new Size(203, 21);
-            lblAppTitle.TabIndex = 1;
             lblAppTitle.Text = "Personal Expense Tracker";
 
-            // panel3
+            // EXPENSE DETAILS PANEL
             panel3.BackColor = Color.DarkBlue;
             panel3.BorderStyle = BorderStyle.Fixed3D;
+
             panel3.Controls.Add(btnClear);
             panel3.Controls.Add(btnDelete);
             panel3.Controls.Add(btnUpdate);
@@ -116,231 +126,261 @@ namespace Personal_Expense_Tracker_System
             panel3.Controls.Add(txtName);
             panel3.Controls.Add(lblName);
             panel3.Controls.Add(lblSection);
-            panel3.Location = new Point(25, 56);
+
+            panel3.Location = new Point(722, 56);
             panel3.Name = "panel3";
             panel3.Size = new Size(320, 560);
-            panel3.TabIndex = 1;
 
-            // btnClear
+            // CLEAR BUTTON
             btnClear.BackColor = Color.DarkViolet;
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClear.ForeColor = SystemColors.Control;
+            btnClear.Font = new Font("Yu Gothic", 9F, FontStyle.Bold);
+            btnClear.ForeColor = Color.White;
             btnClear.Location = new Point(195, 481);
-            btnClear.Name = "btnClear";
             btnClear.Size = new Size(79, 42);
-            btnClear.TabIndex = 10;
+            btnClear.Name = "btnClear";
             btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = false;
 
-            // btnDelete
+            // DELETE BUTTON
             btnDelete.BackColor = Color.Red;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDelete.ForeColor = SystemColors.Control;
+            btnDelete.Font = new Font("Yu Gothic", 9F, FontStyle.Bold);
+            btnDelete.ForeColor = Color.White;
             btnDelete.Location = new Point(109, 481);
-            btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(79, 42);
-            btnDelete.TabIndex = 9;
+            btnDelete.Name = "btnDelete";
             btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = false;
 
-            // btnUpdate
+            // UPDATE BUTTON
             btnUpdate.BackColor = SystemColors.Control;
             btnUpdate.FlatStyle = FlatStyle.Flat;
-            btnUpdate.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdate.Font = new Font("Yu Gothic", 9F, FontStyle.Bold);
             btnUpdate.Location = new Point(24, 481);
-            btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(79, 42);
-            btnUpdate.TabIndex = 3;
+            btnUpdate.Name = "btnUpdate";
             btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = false;
 
-            // btnAdd
+            // ADD BUTTON
             btnAdd.BackColor = Color.Gold;
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Yu Gothic", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAdd.ForeColor = SystemColors.ActiveCaptionText;
+            btnAdd.Font = new Font("Yu Gothic", 10F);
+            btnAdd.ForeColor = Color.Black;
             btnAdd.Location = new Point(24, 427);
-            btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(250, 48);
-            btnAdd.TabIndex = 2;
+            btnAdd.Name = "btnAdd";
             btnAdd.Text = "+ Add Expense";
-            btnAdd.UseVisualStyleBackColor = false;
 
-            // cmbCategory
+            // CATEGORY
             cmbCategory.BackColor = Color.MidnightBlue;
             cmbCategory.FlatStyle = FlatStyle.Flat;
             cmbCategory.ForeColor = Color.WhiteSmoke;
-            cmbCategory.FormattingEnabled = true;
             cmbCategory.Location = new Point(24, 285);
-            cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(250, 28);
-            cmbCategory.TabIndex = 2;
+            cmbCategory.Name = "cmbCategory";
 
-            // dtpDate
-            dtpDate.CalendarFont = new Font("Tempus Sans ITC", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            // DATE
+            dtpDate.CalendarFont = new Font("Tempus Sans ITC", 9F);
             dtpDate.Location = new Point(24, 372);
-            dtpDate.Name = "dtpDate";
             dtpDate.Size = new Size(250, 27);
-            dtpDate.TabIndex = 2;
+            dtpDate.Name = "dtpDate";
             dtpDate.VisualStylesMode = VisualStylesMode.Classic;
 
-            // lblDate
+            // DATE LABEL
             lblDate.AutoSize = true;
-            lblDate.Font = new Font("Yu Gothic", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDate.ForeColor = SystemColors.Control;
+            lblDate.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblDate.ForeColor = Color.White;
             lblDate.Location = new Point(24, 352);
             lblDate.Name = "lblDate";
-            lblDate.Size = new Size(40, 18);
-            lblDate.TabIndex = 8;
             lblDate.Text = "Date";
             lblDate.Click += label6_Click;
 
-            // lblCategory
+            // CATEGORY LABEL
             lblCategory.AutoSize = true;
-            lblCategory.Font = new Font("Yu Gothic", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCategory.ForeColor = SystemColors.Control;
+            lblCategory.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblCategory.ForeColor = Color.White;
             lblCategory.Location = new Point(24, 265);
             lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(67, 18);
-            lblCategory.TabIndex = 6;
             lblCategory.Text = "Category";
 
-            // txtAmount
+            // AMOUNT
             txtAmount.BackColor = Color.MidnightBlue;
             txtAmount.BorderStyle = BorderStyle.FixedSingle;
             txtAmount.ForeColor = Color.WhiteSmoke;
             txtAmount.Location = new Point(24, 203);
-            txtAmount.Name = "txtAmount";
             txtAmount.Size = new Size(250, 27);
-            txtAmount.TabIndex = 5;
+            txtAmount.Name = "txtAmount";
 
-            // lblAmount
+            // AMOUNT LABEL
             lblAmount.AutoSize = true;
-            lblAmount.Font = new Font("Yu Gothic", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAmount.ForeColor = SystemColors.Control;
+            lblAmount.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblAmount.ForeColor = Color.White;
             lblAmount.Location = new Point(24, 183);
             lblAmount.Name = "lblAmount";
-            lblAmount.Size = new Size(89, 18);
-            lblAmount.TabIndex = 4;
             lblAmount.Text = "Amount (₱)";
 
-            // txtName
+            // EXPENSE NAME
             txtName.BackColor = Color.MidnightBlue;
             txtName.BorderStyle = BorderStyle.FixedSingle;
             txtName.ForeColor = Color.WhiteSmoke;
             txtName.Location = new Point(24, 120);
-            txtName.Name = "txtName";
             txtName.Size = new Size(250, 27);
-            txtName.TabIndex = 11;
+            txtName.Name = "txtName";
 
-            // lblName
+            // NAME LABEL
             lblName.AutoSize = true;
-            lblName.Font = new Font("Yu Gothic", 8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblName.ForeColor = SystemColors.Control;
+            lblName.Font = new Font("Yu Gothic", 8F, FontStyle.Bold);
+            lblName.ForeColor = Color.White;
             lblName.Location = new Point(24, 100);
             lblName.Name = "lblName";
-            lblName.Size = new Size(109, 18);
-            lblName.TabIndex = 3;
             lblName.Text = "Expense Name";
 
-            // lblSection
+            // SECTION LABEL
             lblSection.AutoSize = true;
-            lblSection.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSection.Font = new Font("Yu Gothic", 12F, FontStyle.Bold);
             lblSection.ForeColor = Color.Gold;
             lblSection.Location = new Point(54, 27);
             lblSection.Name = "lblSection";
-            lblSection.Size = new Size(199, 26);
-            lblSection.TabIndex = 2;
             lblSection.Text = "EXPENSE DETAILS";
             lblSection.Click += lblSection_Click;
 
-            // lblExpenseRecords
+            // SAVED EXPENSES LABEL
             lblExpenseRecords.AutoSize = true;
-            lblExpenseRecords.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblExpenseRecords.Font = new Font("Yu Gothic", 12F, FontStyle.Bold);
             lblExpenseRecords.ForeColor = Color.DarkBlue;
-            lblExpenseRecords.Location = new Point(375, 55);
+            lblExpenseRecords.Location = new Point(25, 55);
             lblExpenseRecords.Name = "lblExpenseRecords";
-            lblExpenseRecords.Size = new Size(195, 26);
-            lblExpenseRecords.TabIndex = 11;
             lblExpenseRecords.Text = "SAVED EXPENSES";
 
-            // dgvExpenses
+            // DATA GRID VIEW
             dgvExpenses.AllowUserToAddRows = false;
             dgvExpenses.AllowUserToDeleteRows = false;
+            dgvExpenses.AllowUserToResizeColumns = false;
             dgvExpenses.AllowUserToResizeRows = false;
-            dgvExpenses.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvExpenses.AllowUserToOrderColumns = false;
+
+            dgvExpenses.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+
             dgvExpenses.BackgroundColor = Color.White;
             dgvExpenses.BorderStyle = BorderStyle.None;
+
             dgvExpenses.ColumnHeadersHeight = 40;
+            dgvExpenses.ColumnHeadersHeightSizeMode =
+                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
             dgvExpenses.EnableHeadersVisualStyles = false;
-            dgvExpenses.Location = new Point(375, 160);
+            dgvExpenses.EditMode =
+                DataGridViewEditMode.EditProgrammatically;
+
+            dgvExpenses.Location = new Point(25, 165);
             dgvExpenses.Name = "dgvExpenses";
             dgvExpenses.ReadOnly = true;
             dgvExpenses.RowHeadersVisible = false;
             dgvExpenses.RowTemplate.Height = 35;
-            dgvExpenses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvExpenses.MultiSelect = false;
-            dgvExpenses.Size = new Size(650, 343);
-            dgvExpenses.TabIndex = 12;
 
+            dgvExpenses.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            dgvExpenses.MultiSelect = false;
+            dgvExpenses.Size = new Size(650, 350);
+
+            // HEADER STYLE
             dgvExpenses.ColumnHeadersDefaultCellStyle.BackColor =
                 Color.DarkBlue;
+
             dgvExpenses.ColumnHeadersDefaultCellStyle.ForeColor =
                 Color.White;
+
             dgvExpenses.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Yu Gothic", 9F, FontStyle.Bold);
 
-            dgvExpenses.DefaultCellStyle.BackColor =
-                Color.White;
-            dgvExpenses.DefaultCellStyle.ForeColor =
-                Color.DarkBlue;
+            dgvExpenses.ColumnHeadersDefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            // CELL STYLE
+            dgvExpenses.DefaultCellStyle.BackColor = Color.White;
+            dgvExpenses.DefaultCellStyle.ForeColor = Color.DarkBlue;
             dgvExpenses.DefaultCellStyle.SelectionBackColor =
                 Color.LightSteelBlue;
+
             dgvExpenses.DefaultCellStyle.SelectionForeColor =
                 Color.DarkBlue;
+
             dgvExpenses.DefaultCellStyle.Font =
                 new Font("Yu Gothic", 9F);
+
+            dgvExpenses.DefaultCellStyle.Padding =
+                new Padding(5, 0, 5, 0);
 
             dgvExpenses.AlternatingRowsDefaultCellStyle.BackColor =
                 Color.FromArgb(238, 243, 255);
 
+            // COLUMNS
             dgvExpenses.Columns.Add("Name", "Name");
             dgvExpenses.Columns.Add("Amount", "Amount");
             dgvExpenses.Columns.Add("Category", "Category");
             dgvExpenses.Columns.Add("Date", "Date");
 
-            dgvExpenses.Columns["Amount"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleRight;
+            dgvExpenses.Columns["Name"].FillWeight = 30;
+            dgvExpenses.Columns["Amount"].FillWeight = 23;
+            dgvExpenses.Columns["Category"].FillWeight = 23;
+            dgvExpenses.Columns["Date"].FillWeight = 24;
 
-            // lblExpenseCount
+            dgvExpenses.Columns["Name"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleLeft;
+
+            dgvExpenses.Columns["Amount"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            dgvExpenses.Columns["Category"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            dgvExpenses.Columns["Date"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            foreach (DataGridViewColumn column in dgvExpenses.Columns)
+            {
+                column.HeaderCell.Style.Alignment =
+                    DataGridViewContentAlignment.MiddleCenter;
+            }
+
+            // SUMMARY PANEL
+            pnlSummary.BackColor = Color.White;
+            pnlSummary.BorderStyle = BorderStyle.FixedSingle;
+            pnlSummary.Location = new Point(25, 530);
+            pnlSummary.Name = "pnlSummary";
+            pnlSummary.Size = new Size(650, 65);
+
+            // TOTAL EXPENSES
             lblExpenseCount.AutoSize = true;
-            lblExpenseCount.Font = new Font("Yu Gothic", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblExpenseCount.Font =
+                new Font("Yu Gothic", 9F, FontStyle.Bold);
+
             lblExpenseCount.ForeColor = Color.DarkBlue;
-            lblExpenseCount.Location = new Point(375, 545);
+            lblExpenseCount.Location = new Point(12, 7);
             lblExpenseCount.Name = "lblExpenseCount";
-            lblExpenseCount.Size = new Size(172, 25);
-            lblExpenseCount.TabIndex = 13;
             lblExpenseCount.Text = "Total Expenses: 0";
 
-            // lblTotalAmount
+            // TOTAL AMOUNT
             lblTotalAmount.AutoSize = true;
-            lblTotalAmount.Font = new Font("Yu Gothic", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalAmount.Font =
+                new Font("Yu Gothic", 9F, FontStyle.Bold);
+
             lblTotalAmount.ForeColor = Color.DarkBlue;
-            lblTotalAmount.Location = new Point(375, 575);
+            lblTotalAmount.Location = new Point(12, 34);
             lblTotalAmount.Name = "lblTotalAmount";
-            lblTotalAmount.Size = new Size(198, 25);
-            lblTotalAmount.TabIndex = 14;
             lblTotalAmount.Text = "Total Amount: ₱0.00";
 
-            // PersonalExpenseTracker
+            pnlSummary.Controls.Add(lblExpenseCount);
+            pnlSummary.Controls.Add(lblTotalAmount);
+
+            // FORM SETTINGS
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+
             ClientSize = new Size(1067, 640);
 
-            Controls.Add(lblTotalAmount);
-            Controls.Add(lblExpenseCount);
+            Controls.Add(pnlSummary);
             Controls.Add(dgvExpenses);
             Controls.Add(lblExpenseRecords);
             Controls.Add(panel3);
@@ -355,9 +395,13 @@ namespace Personal_Expense_Tracker_System
 
             pnlTitleBar.ResumeLayout(false);
             pnlTitleBar.PerformLayout();
+
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvExpenses).EndInit();
+
+            ((System.ComponentModel.ISupportInitialize)dgvExpenses)
+                .EndInit();
+
             ResumeLayout(false);
             PerformLayout();
         }
@@ -391,5 +435,6 @@ namespace Personal_Expense_Tracker_System
         private DataGridView dgvExpenses;
         private Label lblExpenseCount;
         private Label lblTotalAmount;
+        private Panel pnlSummary;
     }
 }

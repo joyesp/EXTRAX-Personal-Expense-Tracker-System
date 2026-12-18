@@ -1,5 +1,9 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace Personal_Expense_Tracker_System
 {
@@ -28,7 +32,25 @@ namespace Personal_Expense_Tracker_System
 
             currentUsername = username;
 
-            // Add the search box above the saved expenses list.
+            // DATA GRID VIEW SETTINGS
+            dgvExpenses.ReadOnly = true;
+            dgvExpenses.EditMode =
+                DataGridViewEditMode.EditProgrammatically;
+
+            dgvExpenses.AllowUserToAddRows = false;
+            dgvExpenses.AllowUserToDeleteRows = false;
+            dgvExpenses.AllowUserToResizeColumns = false;
+            dgvExpenses.AllowUserToResizeRows = false;
+            dgvExpenses.AllowUserToOrderColumns = false;
+
+            dgvExpenses.MultiSelect = false;
+            dgvExpenses.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            dgvExpenses.RowHeadersVisible = false;
+            dgvExpenses.ColumnHeadersVisible = true;
+
+            // SEARCH BOX
             txtSearch = new TextBox();
             txtSearch.Location = new Point(375, 85);
             txtSearch.Size = new Size(650, 30);
@@ -36,15 +58,19 @@ namespace Personal_Expense_Tracker_System
             txtSearch.BackColor = Color.White;
             txtSearch.ForeColor = Color.DarkBlue;
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.PlaceholderText = "Search by expense name or category...";
+            txtSearch.PlaceholderText =
+                "Search by expense name or category...";
+
             Controls.Add(txtSearch);
 
-            // Add a date filter ComboBox below the search box.
+            // DATE FILTER
             cmbDateFilter = new ComboBox();
             cmbDateFilter.Location = new Point(375, 124);
             cmbDateFilter.Size = new Size(180, 28);
             cmbDateFilter.Font = new Font("Yu Gothic", 9F);
-            cmbDateFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbDateFilter.DropDownStyle =
+                ComboBoxStyle.DropDownList;
+
             cmbDateFilter.Items.AddRange(new object[]
             {
                 "All Dates",
@@ -54,15 +80,18 @@ namespace Personal_Expense_Tracker_System
                 "This Year",
                 "Custom Date Range"
             });
+
             cmbDateFilter.SelectedIndex = 0;
             Controls.Add(cmbDateFilter);
 
+            // FROM DATE
             lblFromDate = new Label();
             lblFromDate.Text = "From:";
             lblFromDate.Location = new Point(570, 128);
             lblFromDate.AutoSize = true;
             lblFromDate.Font = new Font("Yu Gothic", 9F);
             lblFromDate.Visible = false;
+
             Controls.Add(lblFromDate);
 
             dtpFilterFrom = new DateTimePicker();
@@ -71,14 +100,17 @@ namespace Personal_Expense_Tracker_System
             dtpFilterFrom.Format = DateTimePickerFormat.Short;
             dtpFilterFrom.Value = DateTime.Today;
             dtpFilterFrom.Visible = false;
+
             Controls.Add(dtpFilterFrom);
 
+            // TO DATE
             lblToDate = new Label();
             lblToDate.Text = "To:";
             lblToDate.Location = new Point(760, 128);
             lblToDate.AutoSize = true;
             lblToDate.Font = new Font("Yu Gothic", 9F);
             lblToDate.Visible = false;
+
             Controls.Add(lblToDate);
 
             dtpFilterTo = new DateTimePicker();
@@ -87,19 +119,27 @@ namespace Personal_Expense_Tracker_System
             dtpFilterTo.Format = DateTimePickerFormat.Short;
             dtpFilterTo.Value = DateTime.Today;
             dtpFilterTo.Visible = false;
+
             Controls.Add(dtpFilterTo);
 
-            // Move the expense list down to make room for the search and date filters.
-            lstExpenses.Location = new Point(375, 160);
-            lstExpenses.Size = new Size(650, 343);
-
+            // EVENT HANDLERS
             txtSearch.TextChanged += txtSearch_TextChanged;
-            cmbDateFilter.SelectedIndexChanged += dateFilter_ValueChanged;
-            dtpFilterFrom.ValueChanged += dateFilter_ValueChanged;
-            dtpFilterTo.ValueChanged += dateFilter_ValueChanged;
 
-            // Load the available expense categories into the existing combo box.
+            cmbDateFilter.SelectedIndexChanged +=
+                dateFilter_ValueChanged;
+
+            dtpFilterFrom.ValueChanged +=
+                dateFilter_ValueChanged;
+
+            dtpFilterTo.ValueChanged +=
+                dateFilter_ValueChanged;
+
+            dgvExpenses.SelectionChanged +=
+                dgvExpenses_SelectionChanged;
+
+            // EXPENSE CATEGORIES
             cmbCategory.Items.Clear();
+
             cmbCategory.Items.AddRange(new object[]
             {
                 "Food",
@@ -113,11 +153,14 @@ namespace Personal_Expense_Tracker_System
                 "Household",
                 "Other"
             });
-            cmbCategory.DropDownStyle = ComboBoxStyle.DropDown;
+
+            cmbCategory.DropDownStyle =
+                ComboBoxStyle.DropDown;
+
             cmbCategory.SelectedIndex = -1;
             cmbCategory.Text = "";
 
-
+            // BUTTON EVENTS
             btnAdd.Click += btnAdd_Click;
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
@@ -128,24 +171,25 @@ namespace Personal_Expense_Tracker_System
             btnMinimize.Click += (s, e) =>
                 this.WindowState = FormWindowState.Minimized;
 
-          
-            lstExpenses.SelectedIndexChanged +=
-                lstExpenses_SelectedIndexChanged;
-
             lblAppTitle.Text =
                 "Personal Expense Tracker - " + currentUsername;
         }
 
-        private void PersonalExpenseTracker_Load(object sender, EventArgs e)
+        private void PersonalExpenseTracker_Load(
+            object sender, EventArgs e)
         {
             LoadExpenses();
         }
 
-        private void panel2_Paint(object sender, PaintEventArgs e) { }
+        private void panel2_Paint(
+            object sender, PaintEventArgs e)
+        { }
 
-        private void label6_Click(object sender, EventArgs e) { }
+        private void label6_Click(
+            object sender, EventArgs e)
+        { }
 
-        
+        // READ EXPENSE DETAILS
         private bool TryReadExpense(out ExpenseRecord expense)
         {
             expense = new ExpenseRecord();
@@ -181,7 +225,7 @@ namespace Personal_Expense_Tracker_System
             if (string.IsNullOrWhiteSpace(cmbCategory.Text))
             {
                 MessageBox.Show(
-                    "Please enter or select an expense category.",
+                    "Please select or enter an expense category.",
                     "Missing Information",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -192,11 +236,17 @@ namespace Personal_Expense_Tracker_System
 
             int selectedId = -1;
 
-            if (lstExpenses.SelectedIndex >= 0 &&
-                lstExpenses.SelectedIndex < displayedExpenses.Count)
+            if (dgvExpenses.SelectedRows.Count > 0)
             {
-                selectedId =
-                    displayedExpenses[lstExpenses.SelectedIndex].Id;
+                int index =
+                    dgvExpenses.SelectedRows[0].Index;
+
+                if (index >= 0 &&
+                    index < displayedExpenses.Count)
+                {
+                    selectedId =
+                        displayedExpenses[index].Id;
+                }
             }
 
             expense = new ExpenseRecord
@@ -212,7 +262,7 @@ namespace Personal_Expense_Tracker_System
             return true;
         }
 
-       
+        // ADD EXPENSE
         private void btnAdd_Click(object sender, EventArgs e)
         {
             if (!TryReadExpense(out ExpenseRecord expense))
@@ -237,10 +287,10 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-       
+        // UPDATE EXPENSE
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (lstExpenses.SelectedIndex < 0)
+            if (dgvExpenses.SelectedRows.Count == 0)
             {
                 MessageBox.Show(
                     "Please select an expense to update.",
@@ -273,10 +323,10 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-      
+        // DELETE EXPENSE
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (lstExpenses.SelectedIndex < 0)
+            if (dgvExpenses.SelectedRows.Count == 0)
             {
                 MessageBox.Show(
                     "Please select an expense to delete.",
@@ -287,8 +337,13 @@ namespace Personal_Expense_Tracker_System
                 return;
             }
 
+            int index = dgvExpenses.SelectedRows[0].Index;
+
+            if (index < 0 || index >= displayedExpenses.Count)
+                return;
+
             ExpenseRecord selectedExpense =
-                displayedExpenses[lstExpenses.SelectedIndex];
+                displayedExpenses[index];
 
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to delete this expense?\n\n" +
@@ -322,13 +377,12 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-       
+        // CLEAR FIELDS
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearFields();
         }
 
-       
         private void ClearFields()
         {
             txtName.Clear();
@@ -339,12 +393,12 @@ namespace Personal_Expense_Tracker_System
 
             dtpDate.Value = DateTime.Today;
 
-            lstExpenses.ClearSelected();
+            dgvExpenses.ClearSelection();
 
             txtName.Focus();
         }
 
-      
+        // LOAD EXPENSES
         private void LoadExpenses()
         {
             try
@@ -373,32 +427,43 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-       
-        private void txtSearch_TextChanged(object sender, EventArgs e)
+        // SEARCH
+        private void txtSearch_TextChanged(
+            object sender, EventArgs e)
         {
             DisplayExpenses();
         }
 
-        private void dateFilter_ValueChanged(object sender, EventArgs e)
+        // DATE FILTER
+        private void dateFilter_ValueChanged(
+            object sender, EventArgs e)
         {
-            bool customRange = cmbDateFilter.SelectedItem != null &&
-                cmbDateFilter.SelectedItem.ToString() == "Custom Date Range";
+            bool customRange =
+                cmbDateFilter.SelectedItem != null &&
+                cmbDateFilter.SelectedItem.ToString()
+                    == "Custom Date Range";
 
             lblFromDate.Visible = customRange;
             dtpFilterFrom.Visible = customRange;
+
             lblToDate.Visible = customRange;
             dtpFilterTo.Visible = customRange;
 
             DisplayExpenses();
         }
 
+        // DISPLAY EXPENSES IN TABLE
         private void DisplayExpenses()
         {
             string searchText = txtSearch.Text.Trim();
+
             DateTime today = DateTime.Today;
+
             DateTime? startDate = null;
             DateTime? endDate = null;
-            string selectedFilter = cmbDateFilter.SelectedItem == null
+
+            string selectedFilter =
+                cmbDateFilter.SelectedItem == null
                 ? "All Dates"
                 : cmbDateFilter.SelectedItem.ToString();
 
@@ -410,19 +475,30 @@ namespace Personal_Expense_Tracker_System
                     break;
 
                 case "This Week":
-                    int daysSinceMonday = ((int)today.DayOfWeek + 6) % 7;
-                    startDate = today.AddDays(-daysSinceMonday);
-                    endDate = startDate.Value.AddDays(6);
+                    int daysSinceMonday =
+                        ((int)today.DayOfWeek + 6) % 7;
+
+                    startDate =
+                        today.AddDays(-daysSinceMonday);
+
+                    endDate =
+                        startDate.Value.AddDays(6);
                     break;
 
                 case "This Month":
-                    startDate = new DateTime(today.Year, today.Month, 1);
-                    endDate = startDate.Value.AddMonths(1).AddDays(-1);
+                    startDate =
+                        new DateTime(today.Year, today.Month, 1);
+
+                    endDate =
+                        startDate.Value.AddMonths(1).AddDays(-1);
                     break;
 
                 case "This Year":
-                    startDate = new DateTime(today.Year, 1, 1);
-                    endDate = new DateTime(today.Year, 12, 31);
+                    startDate =
+                        new DateTime(today.Year, 1, 1);
+
+                    endDate =
+                        new DateTime(today.Year, 12, 31);
                     break;
 
                 case "Custom Date Range":
@@ -431,64 +507,74 @@ namespace Personal_Expense_Tracker_System
                     break;
             }
 
-            lstExpenses.Items.Clear();
+            dgvExpenses.Rows.Clear();
+            dgvExpenses.ClearSelection();
 
-            if (startDate.HasValue && endDate.HasValue &&
+            if (startDate.HasValue &&
+                endDate.HasValue &&
                 startDate.Value.Date > endDate.Value.Date)
             {
-                displayedExpenses = new List<ExpenseRecord>();
-                lstExpenses.Items.Add("Start date cannot be later than end date.");
+                displayedExpenses =
+                    new List<ExpenseRecord>();
+
                 return;
             }
 
             displayedExpenses = allExpenses
                 .Where(expense =>
-                    (expense.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                     expense.Category.Contains(searchText, StringComparison.OrdinalIgnoreCase)) &&
-                    (!startDate.HasValue || expense.Date.Date >= startDate.Value.Date) &&
-                    (!endDate.HasValue || expense.Date.Date <= endDate.Value.Date))
+                    (expense.Name.Contains(
+                        searchText,
+                        StringComparison.OrdinalIgnoreCase) ||
+
+                     expense.Category.Contains(
+                        searchText,
+                        StringComparison.OrdinalIgnoreCase)) &&
+
+                    (!startDate.HasValue ||
+                     expense.Date.Date >= startDate.Value.Date) &&
+
+                    (!endDate.HasValue ||
+                     expense.Date.Date <= endDate.Value.Date))
                 .ToList();
 
             foreach (ExpenseRecord expense in displayedExpenses)
             {
-                string expenseText =
-                    expense.Name +
-                    " | ₱" + expense.Amount.ToString("N2") +
-                    " | " + expense.Category +
-                    " | " + expense.Date.ToString("MMM dd, yyyy");
-
-                lstExpenses.Items.Add(expenseText);
-            }
-
-            if (displayedExpenses.Count == 0)
-            {
-                lstExpenses.Items.Add("No matching expenses found.");
+                dgvExpenses.Rows.Add(
+                    expense.Name,
+                    "₱" + expense.Amount.ToString("N2"),
+                    expense.Category,
+                    expense.Date.ToString("MMM dd, yyyy")
+                );
             }
         }
 
-        private void lstExpenses_SelectedIndexChanged(
+        // SELECT TABLE ROW
+        private void dgvExpenses_SelectionChanged(
             object sender, EventArgs e)
         {
-            int selectedIndex = lstExpenses.SelectedIndex;
+            if (dgvExpenses.SelectedRows.Count == 0)
+                return;
 
-            if (selectedIndex < 0 ||
-                selectedIndex >= displayedExpenses.Count)
+            int index = dgvExpenses.SelectedRows[0].Index;
+
+            if (index < 0 || index >= displayedExpenses.Count)
                 return;
 
             ExpenseRecord selectedExpense =
-                displayedExpenses[selectedIndex];
+                displayedExpenses[index];
 
             txtName.Text = selectedExpense.Name;
 
-            txtAmount.Text = selectedExpense.Amount.ToString(
-                CultureInfo.CurrentCulture);
+            txtAmount.Text =
+                selectedExpense.Amount.ToString(
+                    CultureInfo.CurrentCulture);
 
             cmbCategory.Text = selectedExpense.Category;
 
             dtpDate.Value = selectedExpense.Date;
         }
 
-
+        // ERROR MESSAGE
         private void ShowStorageError(Exception ex)
         {
             MessageBox.Show(
@@ -499,9 +585,9 @@ namespace Personal_Expense_Tracker_System
                 MessageBoxIcon.Error);
         }
 
-        private void lblSection_Click(object sender, EventArgs e)
+        private void lblSection_Click(
+            object sender, EventArgs e)
         {
-
         }
     }
 }

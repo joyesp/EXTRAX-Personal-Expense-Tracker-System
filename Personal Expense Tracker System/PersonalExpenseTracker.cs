@@ -10,6 +10,7 @@ namespace Personal_Expense_Tracker_System
     public partial class PersonalExpenseTracker : Form
     {
         private readonly string currentUsername;
+        private Form1 loginForm;
 
         private List<ExpenseRecord> allExpenses =
             new List<ExpenseRecord>();
@@ -24,12 +25,21 @@ namespace Personal_Expense_Tracker_System
         private DateTimePicker dtpFilterFrom;
         private DateTimePicker dtpFilterTo;
 
-        public PersonalExpenseTracker() : this("Guest") { }
+        public PersonalExpenseTracker() : this("Guest", null)
+        {
+        }
 
         public PersonalExpenseTracker(string username)
+            : this(username, null)
+        {
+        }
+
+        public PersonalExpenseTracker(
+            string username, Form1 loginForm)
         {
             InitializeComponent();
 
+            this.loginForm = loginForm;
             currentUsername = username;
 
             foreach (DataGridViewColumn column in dgvExpenses.Columns)
@@ -186,7 +196,6 @@ namespace Personal_Expense_Tracker_System
                 "Personal Expense Tracker - " + currentUsername;
         }
 
-        // LOGOUT
         private void btnLogout_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -197,10 +206,46 @@ namespace Personal_Expense_Tracker_System
 
             if (result == DialogResult.Yes)
             {
-                Form1 loginForm = new Form1();
-                loginForm.Show();
+                if (loginForm != null && !loginForm.IsDisposed)
+                {
+                    ClearLoginInputs(loginForm);
 
-                this.Close();
+                    loginForm.Show();
+                    loginForm.WindowState = FormWindowState.Normal;
+                    loginForm.Activate();
+
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Login form reference is missing. Please check Form1.cs.",
+                        "Logout Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+        }
+
+        // CLEAR LOGIN FIELDS
+        private void ClearLoginInputs(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is TextBox textBox)
+                {
+                    textBox.Clear();
+                }
+
+                if (control is CheckBox checkBox)
+                {
+                    checkBox.Checked = false;
+                }
+
+                if (control.HasChildren)
+                {
+                    ClearLoginInputs(control);
+                }
             }
         }
 
@@ -212,11 +257,13 @@ namespace Personal_Expense_Tracker_System
 
         private void panel2_Paint(
             object sender, PaintEventArgs e)
-        { }
+        {
+        }
 
         private void label6_Click(
             object sender, EventArgs e)
-        { }
+        {
+        }
 
         // READ EXPENSE DETAILS
         private bool TryReadExpense(out ExpenseRecord expense)

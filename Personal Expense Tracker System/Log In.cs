@@ -1,13 +1,21 @@
+
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
 namespace Personal_Expense_Tracker_System
 {
     public partial class Form1 : Form
     {
+        private Label lblCapsLock;
+
         public Form1()
         {
             InitializeComponent();
+
             txtPassword.UseSystemPasswordChar = true;
 
-            // Show a warning when Caps Lock is enabled while typing the password.
+            // CAPS LOCK WARNING
             lblCapsLock = new Label();
             lblCapsLock.AutoSize = true;
             lblCapsLock.Text = "Caps Lock is ON";
@@ -26,67 +34,105 @@ namespace Personal_Expense_Tracker_System
             lnkSignUp.LinkClicked += lnkSignUp_LinkClicked;
         }
 
-        private Label lblCapsLock;
+        private void label2_Click(object sender, EventArgs e)
+        {
+        }
 
-        private void label2_Click(object sender, EventArgs e) { }
-        private void textBox1_TextChanged(object sender, EventArgs e) { }
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+        }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = !chkShow.Checked;
         }
 
+        // LOGIN
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string email = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Please enter your email and password.",
-                    "Missing Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Please enter your email and password.",
+                    "Missing Information",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
             try
             {
-                if (!TrackerDataStore.ValidateLogin(email, password, out string username))
+                if (!TrackerDataStore.ValidateLogin(
+                    email, password, out string username))
                 {
-                    MessageBox.Show("Incorrect username or password.",
-                        "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(
+                        "Incorrect username or password.",
+                        "Login Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
 
-                    // Clear only the password so the user can retry their login.
                     txtPassword.Clear();
                     chkShow.Checked = false;
                     txtPassword.UseSystemPasswordChar = true;
+
                     UpdateCapsLockWarning();
                     txtPassword.Focus();
+
                     return;
                 }
 
-                PersonalExpenseTracker trackerForm = new PersonalExpenseTracker(username);
-                trackerForm.FormClosed += (s, args) => this.Show();
+                // PASS THE EXISTING LOGIN FORM TO DASHBOARD
+                PersonalExpenseTracker trackerForm =
+                    new PersonalExpenseTracker(username, this);
+
+                trackerForm.FormClosed += (s, args) =>
+                {
+                    if (!this.IsDisposed)
+                    {
+                        this.Show();
+                        this.Activate();
+                    }
+                };
+
                 this.Hide();
                 trackerForm.Show();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to read the saved account data.\n" + ex.Message,
-                    "Storage Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Unable to read the saved account data.\n" + ex.Message,
+                    "Storage Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
-        private void btnCancel_Click(object sender, EventArgs e)
+        // CLEAR LOGIN FIELDS
+        public void ClearLoginFields()
         {
             txtUsername.Clear();
             txtPassword.Clear();
+
             chkShow.Checked = false;
             txtPassword.UseSystemPasswordChar = true;
+
             UpdateCapsLockWarning();
+
             txtUsername.Focus();
         }
 
+        // CANCEL
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            ClearLoginFields();
+        }
 
+        // CAPS LOCK EVENTS
         private void txtPassword_KeyDown(object sender, KeyEventArgs e)
         {
             UpdateCapsLockWarning();
@@ -106,14 +152,26 @@ namespace Personal_Expense_Tracker_System
         {
             if (lblCapsLock != null)
             {
-                lblCapsLock.Visible = Control.IsKeyLocked(Keys.CapsLock);
+                lblCapsLock.Visible =
+                    Control.IsKeyLocked(Keys.CapsLock);
             }
         }
 
-        private void lnkSignUp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        // SIGN UP
+        private void lnkSignUp_LinkClicked(
+            object sender, LinkLabelLinkClickedEventArgs e)
         {
             SignUp signUpForm = new SignUp();
-            signUpForm.FormClosed += (s, args) => this.Show();
+
+            signUpForm.FormClosed += (s, args) =>
+            {
+                if (!this.IsDisposed)
+                {
+                    this.Show();
+                    this.Activate();
+                }
+            };
+
             this.Hide();
             signUpForm.Show();
         }

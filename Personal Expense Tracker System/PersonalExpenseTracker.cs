@@ -104,7 +104,19 @@ namespace Personal_Expense_Tracker_System
             btnClear.Click += btnClear_Click;
             btnLogout.Click += btnLogout_Click;
 
-            btnClose.Click += (s, e) => this.Close();
+            btnClose.Click += (s, e) =>
+            {
+                DialogResult result = MessageBox.Show(
+                    "Are you sure you want to exit the application?",
+                    "Confirm Exit",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    Application.Exit();
+                }
+            };
 
             btnMinimize.Click += (s, e) =>
                 this.WindowState = FormWindowState.Minimized;
@@ -670,6 +682,16 @@ namespace Personal_Expense_Tracker_System
                 "Storage Error",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
+        }
+
+        private void cmbSort_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbDateFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

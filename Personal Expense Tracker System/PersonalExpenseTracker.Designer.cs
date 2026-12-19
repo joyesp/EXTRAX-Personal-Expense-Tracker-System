@@ -56,6 +56,8 @@ namespace Personal_Expense_Tracker_System
             lblExpenseCount = new Label();
             lblTotalAmount = new Label();
             pnlSummary = new Panel();
+            btnExportPdf = new Button();
+            btnExportExcel = new Button();
             txtSearch = new TextBox();
             cmbCategoryFilter = new ComboBox();
             cmbDateFilter = new ComboBox();
@@ -435,8 +437,37 @@ namespace Personal_Expense_Tracker_System
             // 
             pnlSummary.BackColor = Color.White;
             pnlSummary.BorderStyle = BorderStyle.FixedSingle;
+            pnlSummary.Controls.Add(btnExportExcel);
+            pnlSummary.Controls.Add(btnExportPdf);
             pnlSummary.Controls.Add(lblExpenseCount);
             pnlSummary.Controls.Add(lblTotalAmount);
+            // 
+            // btnExportPdf
+            // 
+            btnExportPdf.BackColor = Color.DarkBlue;
+            btnExportPdf.FlatStyle = FlatStyle.Flat;
+            btnExportPdf.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnExportPdf.ForeColor = Color.White;
+            btnExportPdf.Location = new Point(440, 15);
+            btnExportPdf.Name = "btnExportPdf";
+            btnExportPdf.Size = new Size(155, 35);
+            btnExportPdf.TabIndex = 2;
+            btnExportPdf.Text = "Export PDF";
+            btnExportPdf.UseVisualStyleBackColor = false;
+            // 
+            // btnExportExcel
+            // 
+            btnExportExcel.BackColor = Color.Goldenrod;
+            btnExportExcel.FlatStyle = FlatStyle.Flat;
+            btnExportExcel.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnExportExcel.ForeColor = Color.Black;
+            btnExportExcel.Location = new Point(605, 15);
+            btnExportExcel.Name = "btnExportExcel";
+            btnExportExcel.Size = new Size(170, 35);
+            btnExportExcel.TabIndex = 3;
+            btnExportExcel.Text = "Export Excel";
+            btnExportExcel.UseVisualStyleBackColor = false;
+            // 
             pnlSummary.Location = new Point(25, 600);
             pnlSummary.Name = "pnlSummary";
             pnlSummary.Size = new Size(790, 65);
@@ -560,6 +591,8 @@ namespace Personal_Expense_Tracker_System
         private Label lblExpenseCount;
         private Label lblTotalAmount;
         private Panel pnlSummary;
+        private Button btnExportPdf;
+        private Button btnExportExcel;
         private TextBox txtSearch;
         private ComboBox cmbCategoryFilter;
         private ComboBox cmbDateFilter;

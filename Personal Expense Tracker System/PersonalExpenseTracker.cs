@@ -4,6 +4,9 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using ClosedXML.Excel;
+using PdfSharpCore.Drawing;
+using PdfSharpCore.Pdf;
 
 namespace Personal_Expense_Tracker_System
 {
@@ -103,6 +106,8 @@ namespace Personal_Expense_Tracker_System
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += btnClear_Click;
             btnDeleteAll.Click += btnDeleteAll_Click;
+            btnExportPdf.Click += btnExportPdf_Click;
+            btnExportExcel.Click += btnExportExcel_Click;
             btnLogout.Click += btnLogout_Click;
 
             btnClose.Click += (s, e) =>
@@ -124,6 +129,187 @@ namespace Personal_Expense_Tracker_System
 
             lblAppTitle.Text =
                 "Personal Expense Tracker - " + currentUsername;
+        }
+
+
+        // EXPORT EXPENSE REPORT TO EXCEL
+        private void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            List<ExpenseRecord> reportExpenses = displayedExpenses.ToList();
+
+            if (reportExpenses.Count == 0)
+            {
+                MessageBox.Show("There are no expense records to export.",
+                    "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (SaveFileDialog saveDialog = new SaveFileDialog())
+            {
+                saveDialog.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
+                saveDialog.Title = "Export Expense Report";
+                saveDialog.FileName = "Expense_Report_" +
+                    DateTime.Now.ToString("yyyyMMdd") + ".xlsx";
+
+                if (saveDialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    using (XLWorkbook workbook = new XLWorkbook())
+                    {
+                        var sheet = workbook.Worksheets.Add("Expense Report");
+                        sheet.Cell(1, 1).Value = "EXTRAX - PERSONAL EXPENSE TRACKER";
+                        sheet.Range(1, 1, 1, 5).Merge();
+                        sheet.Cell(2, 1).Value = "Expense Report for: " + currentUsername;
+                        sheet.Range(2, 1, 2, 5).Merge();
+                        sheet.Cell(3, 1).Value = "Generated: " + DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt");
+                        sheet.Range(3, 1, 3, 5).Merge();
+
+                        string[] headers = { "No.", "Expense Name", "Amount (PHP)", "Category", "Date" };
+                        for (int column = 0; column < headers.Length; column++)
+                        {
+                            sheet.Cell(5, column + 1).Value = headers[column];
+                            sheet.Cell(5, column + 1).Style.Font.Bold = true;
+                            sheet.Cell(5, column + 1).Style.Fill.BackgroundColor =
+                                XLColor.LightBlue;
+                        }
+
+                        int row = 6;
+                        foreach (ExpenseRecord expense in reportExpenses)
+                        {
+                            sheet.Cell(row, 1).Value = row - 5;
+                            sheet.Cell(row, 2).Value = expense.Name;
+                            sheet.Cell(row, 3).Value = expense.Amount;
+                            sheet.Cell(row, 3).Style.NumberFormat.Format = "\"₱\"#,##0.00";
+                            sheet.Cell(row, 4).Value = expense.Category;
+                            sheet.Cell(row, 5).Value = expense.Date;
+                            sheet.Cell(row, 5).Style.DateFormat.Format = "mmm dd, yyyy";
+                            row++;
+                        }
+
+                        sheet.Cell(row + 1, 2).Value = "TOTAL";
+                        sheet.Cell(row + 1, 2).Style.Font.Bold = true;
+                        sheet.Cell(row + 1, 3).FormulaA1 =
+                            "=SUM(C6:C" + (row - 1) + ")";
+                        sheet.Cell(row + 1, 3).Style.Font.Bold = true;
+                        sheet.Cell(row + 1, 3).Style.NumberFormat.Format = "\"₱\"#,##0.00";
+                        sheet.Columns().AdjustToContents();
+                        sheet.SheetView.FreezeRows(5);
+                        workbook.SaveAs(saveDialog.FileName);
+                    }
+
+                    MessageBox.Show("Excel report exported successfully.",
+                        "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to export the Excel report.\n" + ex.Message,
+                        "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        // EXPORT EXPENSE REPORT TO PDF
+        private void btnExportPdf_Click(object sender, EventArgs e)
+        {
+            List<ExpenseRecord> reportExpenses = displayedExpenses.ToList();
+
+            if (reportExpenses.Count == 0)
+            {
+                MessageBox.Show("There are no expense records to export.",
+                    "No Records", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (SaveFileDialog saveDialog = new SaveFileDialog())
+            {
+                saveDialog.Filter = "PDF File (*.pdf)|*.pdf";
+                saveDialog.Title = "Export Expense Report";
+                saveDialog.FileName = "Expense_Report_" +
+                    DateTime.Now.ToString("yyyyMMdd") + ".pdf";
+
+                if (saveDialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    PdfDocument document = new PdfDocument();
+                    document.Info.Title = "EXTRAX Expense Report";
+                    XFont titleFont = new XFont("Arial", 16, XFontStyle.Bold);
+                    XFont headerFont = new XFont("Arial", 9, XFontStyle.Bold);
+                    XFont bodyFont = new XFont("Arial", 9, XFontStyle.Regular);
+
+                    PdfPage page = document.AddPage();
+                    page.Size = PdfSharpCore.PageSize.A4;
+                    XGraphics graphics = XGraphics.FromPdfPage(page);
+                    double left = 35;
+                    double y = 40;
+
+                    Action startPage = () =>
+                    {
+                        graphics.DrawString("EXTRAX - PERSONAL EXPENSE TRACKER",
+                            titleFont, XBrushes.DarkBlue,
+                            new XRect(left, y, page.Width - 70, 25), XStringFormats.TopLeft);
+                        y += 30;
+                        graphics.DrawString("Expense Report for: " + currentUsername,
+                            bodyFont, XBrushes.Black, left, y);
+                        y += 15;
+                        graphics.DrawString("Generated: " + DateTime.Now.ToString("MMMM dd, yyyy hh:mm tt"),
+                            bodyFont, XBrushes.Black, left, y);
+                        y += 25;
+                        graphics.DrawString("Expense Name", headerFont, XBrushes.DarkBlue, left, y);
+                        graphics.DrawString("Amount", headerFont, XBrushes.DarkBlue, left + 220, y);
+                        graphics.DrawString("Category", headerFont, XBrushes.DarkBlue, left + 315, y);
+                        graphics.DrawString("Date", headerFont, XBrushes.DarkBlue, left + 430, y);
+                        y += 8;
+                        graphics.DrawLine(XPens.DarkBlue, left, y, page.Width - 35, y);
+                        y += 15;
+                    };
+
+                    startPage();
+
+                    foreach (ExpenseRecord expense in reportExpenses)
+                    {
+                        if (y > page.Height - 65)
+                        {
+                            page = document.AddPage();
+                            page.Size = PdfSharpCore.PageSize.A4;
+                            graphics = XGraphics.FromPdfPage(page);
+                            y = 40;
+                            startPage();
+                        }
+
+                        graphics.DrawString(expense.Name, bodyFont, XBrushes.Black, left, y);
+                        graphics.DrawString("₱" + expense.Amount.ToString("N2"),
+                            bodyFont, XBrushes.Black, left + 220, y);
+                        graphics.DrawString(expense.Category, bodyFont, XBrushes.Black, left + 315, y);
+                        graphics.DrawString(expense.Date.ToString("MMM dd, yyyy"),
+                            bodyFont, XBrushes.Black, left + 430, y);
+                        y += 18;
+                    }
+
+                    y += 10;
+                    graphics.DrawLine(XPens.DarkBlue, left, y, page.Width - 35, y);
+                    y += 20;
+                    decimal total = reportExpenses.Sum(item => item.Amount);
+                    graphics.DrawString("TOTAL EXPENSES: " + reportExpenses.Count,
+                        headerFont, XBrushes.DarkBlue, left, y);
+                    graphics.DrawString("TOTAL AMOUNT: ₱" + total.ToString("N2"),
+                        headerFont, XBrushes.DarkBlue, left + 220, y);
+
+                    document.Save(saveDialog.FileName);
+                    document.Close();
+
+                    MessageBox.Show("PDF report exported successfully.",
+                        "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to export the PDF report.\n" + ex.Message,
+                        "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
         // LOGOUT

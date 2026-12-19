@@ -21,9 +21,9 @@ namespace Personal_Expense_Tracker_System
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pnlTitleBar = new Panel();
             panel2 = new Panel();
             btnLogout = new Button();
@@ -56,8 +56,8 @@ namespace Personal_Expense_Tracker_System
             lblExpenseCount = new Label();
             lblTotalAmount = new Label();
             pnlSummary = new Panel();
-            btnExportPdf = new Button();
             btnExportExcel = new Button();
+            btnExportPdf = new Button();
             txtSearch = new TextBox();
             cmbCategoryFilter = new ComboBox();
             cmbDateFilter = new ComboBox();
@@ -345,31 +345,31 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.AllowUserToDeleteRows = false;
             dgvExpenses.AllowUserToResizeColumns = false;
             dgvExpenses.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(238, 243, 255);
-            dgvExpenses.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(238, 243, 255);
+            dgvExpenses.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvExpenses.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvExpenses.BackgroundColor = Color.White;
             dgvExpenses.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.DarkBlue;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvExpenses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = Color.DarkBlue;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvExpenses.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvExpenses.ColumnHeadersHeight = 40;
             dgvExpenses.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvExpenses.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4 });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.DarkBlue;
-            dataGridViewCellStyle3.Padding = new Padding(5, 0, 5, 0);
-            dataGridViewCellStyle3.SelectionBackColor = Color.LightSteelBlue;
-            dataGridViewCellStyle3.SelectionForeColor = Color.DarkBlue;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvExpenses.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.DarkBlue;
+            dataGridViewCellStyle6.Padding = new Padding(5, 0, 5, 0);
+            dataGridViewCellStyle6.SelectionBackColor = Color.LightSteelBlue;
+            dataGridViewCellStyle6.SelectionForeColor = Color.DarkBlue;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvExpenses.DefaultCellStyle = dataGridViewCellStyle6;
             dgvExpenses.EditMode = DataGridViewEditMode.EditProgrammatically;
             dgvExpenses.EnableHeadersVisualStyles = false;
             dgvExpenses.Location = new Point(25, 160);
@@ -441,19 +441,10 @@ namespace Personal_Expense_Tracker_System
             pnlSummary.Controls.Add(btnExportPdf);
             pnlSummary.Controls.Add(lblExpenseCount);
             pnlSummary.Controls.Add(lblTotalAmount);
-            // 
-            // btnExportPdf
-            // 
-            btnExportPdf.BackColor = Color.DarkBlue;
-            btnExportPdf.FlatStyle = FlatStyle.Flat;
-            btnExportPdf.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnExportPdf.ForeColor = Color.White;
-            btnExportPdf.Location = new Point(440, 15);
-            btnExportPdf.Name = "btnExportPdf";
-            btnExportPdf.Size = new Size(155, 35);
-            btnExportPdf.TabIndex = 2;
-            btnExportPdf.Text = "Export PDF";
-            btnExportPdf.UseVisualStyleBackColor = false;
+            pnlSummary.Location = new Point(25, 600);
+            pnlSummary.Name = "pnlSummary";
+            pnlSummary.Size = new Size(790, 65);
+            pnlSummary.TabIndex = 0;
             // 
             // btnExportExcel
             // 
@@ -468,10 +459,18 @@ namespace Personal_Expense_Tracker_System
             btnExportExcel.Text = "Export Excel";
             btnExportExcel.UseVisualStyleBackColor = false;
             // 
-            pnlSummary.Location = new Point(25, 600);
-            pnlSummary.Name = "pnlSummary";
-            pnlSummary.Size = new Size(790, 65);
-            pnlSummary.TabIndex = 0;
+            // btnExportPdf
+            // 
+            btnExportPdf.BackColor = Color.DarkBlue;
+            btnExportPdf.FlatStyle = FlatStyle.Flat;
+            btnExportPdf.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnExportPdf.ForeColor = Color.White;
+            btnExportPdf.Location = new Point(440, 15);
+            btnExportPdf.Name = "btnExportPdf";
+            btnExportPdf.Size = new Size(155, 35);
+            btnExportPdf.TabIndex = 2;
+            btnExportPdf.Text = "Export PDF";
+            btnExportPdf.UseVisualStyleBackColor = false;
             // 
             // txtSearch
             // 
@@ -487,34 +486,37 @@ namespace Personal_Expense_Tracker_System
             // 
             // cmbCategoryFilter
             // 
-            cmbCategoryFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategoryFilter.Font = new Font("Segoe UI", 9F);
+            cmbCategoryFilter.ForeColor = SystemColors.ControlDark;
             cmbCategoryFilter.Items.AddRange(new object[] { "All Categories", "Food", "Transportation", "Bills", "Shopping", "Health", "Education", "Entertainment", "Personal Care", "Household", "Other" });
             cmbCategoryFilter.Location = new Point(25, 124);
             cmbCategoryFilter.Name = "cmbCategoryFilter";
             cmbCategoryFilter.Size = new Size(196, 28);
             cmbCategoryFilter.TabIndex = 6;
+            cmbCategoryFilter.Text = "All Categories";
             // 
             // cmbDateFilter
             // 
-            cmbDateFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDateFilter.Font = new Font("Segoe UI", 9F);
+            cmbDateFilter.ForeColor = SystemColors.ActiveBorder;
             cmbDateFilter.Items.AddRange(new object[] { "All Dates", "Today", "This Week", "This Month", "This Year" });
             cmbDateFilter.Location = new Point(227, 124);
             cmbDateFilter.Name = "cmbDateFilter";
             cmbDateFilter.Size = new Size(193, 28);
             cmbDateFilter.TabIndex = 7;
+            cmbDateFilter.Text = "All Dates";
             cmbDateFilter.SelectedIndexChanged += cmbDateFilter_SelectedIndexChanged;
             // 
             // cmbSort
             // 
-            cmbSort.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSort.Font = new Font("Segoe UI", 9F);
+            cmbSort.ForeColor = SystemColors.ActiveBorder;
             cmbSort.Items.AddRange(new object[] { "Sort: Default", "Highest Amount", "Lowest Amount", "Category A-Z", "Category Z-A", "Newest First", "Oldest First" });
             cmbSort.Location = new Point(426, 124);
             cmbSort.Name = "cmbSort";
             cmbSort.Size = new Size(191, 28);
             cmbSort.TabIndex = 8;
+            cmbSort.Text = "Sort: Default";
             cmbSort.SelectedIndexChanged += cmbSort_SelectedIndexChanged;
             // 
             // PersonalExpenseTracker

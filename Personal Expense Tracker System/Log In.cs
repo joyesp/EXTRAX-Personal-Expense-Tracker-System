@@ -15,7 +15,7 @@ namespace Personal_Expense_Tracker_System
 
             txtPassword.UseSystemPasswordChar = true;
 
-            // CAPS LOCK WARNING
+            
             lblCapsLock = new Label();
             lblCapsLock.AutoSize = true;
             lblCapsLock.Text = "Caps Lock is ON";
@@ -47,7 +47,7 @@ namespace Personal_Expense_Tracker_System
             txtPassword.UseSystemPasswordChar = !chkShow.Checked;
         }
 
-        // LOGIN
+        
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string email = txtUsername.Text.Trim();
@@ -86,7 +86,7 @@ namespace Personal_Expense_Tracker_System
                     return;
                 }
 
-                // PASS THE EXISTING LOGIN FORM TO DASHBOARD
+                
                 PersonalExpenseTracker trackerForm =
                     new PersonalExpenseTracker(username, this);
 
@@ -112,7 +112,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // CLEAR LOGIN FIELDS
+       
         public void ClearLoginFields()
         {
             txtUsername.Clear();
@@ -126,13 +126,13 @@ namespace Personal_Expense_Tracker_System
             txtUsername.Focus();
         }
 
-        // CANCEL
+        
         private void btnCancel_Click(object sender, EventArgs e)
         {
             ClearLoginFields();
         }
 
-        // CAPS LOCK EVENTS
+        
         private void txtPassword_KeyDown(object sender, KeyEventArgs e)
         {
             UpdateCapsLockWarning();
@@ -157,7 +157,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // SIGN UP
+        
         private void lnkSignUp_LinkClicked(
             object sender, LinkLabelLinkClickedEventArgs e)
         {

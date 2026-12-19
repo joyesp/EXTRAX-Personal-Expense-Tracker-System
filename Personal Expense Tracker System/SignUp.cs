@@ -34,7 +34,7 @@ namespace Personal_Expense_Tracker_System
                 return;
             }
 
-            // Username must be 4-20 characters and use only letters, numbers, or underscores.
+           
             if (username.Length < 4 || username.Length > 20 ||
                 !username.All(character => char.IsLetterOrDigit(character) || character == '_'))
             {
@@ -45,7 +45,7 @@ namespace Personal_Expense_Tracker_System
                 return;
             }
 
-            // Check that the email has a valid address format.
+            
             if (!IsValidEmail(email))
             {
                 MessageBox.Show("Please enter a valid email address.",
@@ -54,8 +54,7 @@ namespace Personal_Expense_Tracker_System
                 return;
             }
 
-            // Password must contain at least 8 characters, an uppercase letter,
-            // a lowercase letter, and a number.
+            
             if (password.Length < 8 ||
                 !password.Any(char.IsUpper) ||
                 !password.Any(char.IsLower) ||

@@ -38,7 +38,7 @@ namespace Personal_Expense_Tracker_System
             this.loginForm = loginForm;
             currentUsername = username;
 
-            // DATA GRID VIEW SETTINGS
+            
             dgvExpenses.ReadOnly = true;
             dgvExpenses.EditMode =
                 DataGridViewEditMode.EditProgrammatically;
@@ -62,7 +62,7 @@ namespace Personal_Expense_Tracker_System
                     DataGridViewContentAlignment.MiddleCenter;
             }
 
-            // FILTER EVENT HANDLERS
+            
             txtSearch.TextChanged += txtSearch_TextChanged;
 
             cmbCategoryFilter.SelectedIndexChanged +=
@@ -77,7 +77,7 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.SelectionChanged +=
                 dgvExpenses_SelectionChanged;
 
-            // EXPENSE ENTRY CATEGORIES
+            
             cmbCategory.Items.Clear();
 
             cmbCategory.Items.AddRange(new object[]
@@ -100,7 +100,7 @@ namespace Personal_Expense_Tracker_System
             cmbCategory.SelectedIndex = -1;
             cmbCategory.Text = "";
 
-            // BUTTON EVENTS
+            
             btnAdd.Click += btnAdd_Click;
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
@@ -132,7 +132,7 @@ namespace Personal_Expense_Tracker_System
         }
 
 
-        // EXPORT EXPENSE REPORT TO EXCEL
+        
         private void btnExportExcel_Click(object sender, EventArgs e)
         {
             List<ExpenseRecord> reportExpenses = displayedExpenses.ToList();
@@ -210,7 +210,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // EXPORT EXPENSE REPORT TO PDF
+        
         private void btnExportPdf_Click(object sender, EventArgs e)
         {
             List<ExpenseRecord> reportExpenses = displayedExpenses.ToList();
@@ -312,7 +312,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // LOGOUT
+       
         private void btnLogout_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -344,7 +344,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // CLEAR LOGIN FIELDS
+        
         private void ClearLoginInputs(Control parent)
         {
             foreach (Control control in parent.Controls)
@@ -387,7 +387,7 @@ namespace Personal_Expense_Tracker_System
         {
         }
 
-        // READ EXPENSE DETAILS
+        
         private bool TryReadExpense(out ExpenseRecord expense)
         {
             expense = new ExpenseRecord();
@@ -458,7 +458,7 @@ namespace Personal_Expense_Tracker_System
             return true;
         }
 
-        // ADD EXPENSE
+        
         private void btnAdd_Click(object sender, EventArgs e)
         {
             if (!TryReadExpense(out ExpenseRecord expense))
@@ -483,7 +483,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // UPDATE EXPENSE
+        
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             if (dgvExpenses.SelectedRows.Count == 0)
@@ -519,7 +519,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // DELETE EXPENSE
+        
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvExpenses.SelectedRows.Count == 0)
@@ -573,7 +573,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // DELETE ALL EXPENSES
+        
         private void btnDeleteAll_Click(object sender, EventArgs e)
         {
             List<ExpenseRecord> userExpenses =
@@ -617,7 +617,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // CLEAR FIELDS
+        
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearFields();
@@ -638,7 +638,7 @@ namespace Personal_Expense_Tracker_System
             txtName.Focus();
         }
 
-        // LOAD EXPENSES
+        
         private void LoadExpenses()
         {
             try
@@ -667,35 +667,35 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // SEARCH
+        
         private void txtSearch_TextChanged(
             object sender, EventArgs e)
         {
             DisplayExpenses();
         }
 
-        // CATEGORY FILTER
+        
         private void categoryFilter_ValueChanged(
             object sender, EventArgs e)
         {
             DisplayExpenses();
         }
 
-        // SORT FILTER
+      
         private void sortFilter_ValueChanged(
             object sender, EventArgs e)
         {
             DisplayExpenses();
         }
 
-        // DATE FILTER
+        
         private void dateFilter_ValueChanged(
             object sender, EventArgs e)
         {
             DisplayExpenses();
         }
 
-        // DISPLAY FILTERED AND SORTED EXPENSES
+        
         private void DisplayExpenses()
         {
             if (cmbDateFilter == null ||
@@ -721,7 +721,7 @@ namespace Personal_Expense_Tracker_System
                 ? "All Categories"
                 : cmbCategoryFilter.SelectedItem.ToString();
 
-            // DATE FILTER CONDITIONS
+            
             switch (selectedDateFilter)
             {
                 case "Today":
@@ -761,7 +761,7 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.Rows.Clear();
             dgvExpenses.ClearSelection();
 
-            // SEARCH AND FILTER
+            
             displayedExpenses = allExpenses
                 .Where(expense =>
                     (
@@ -805,7 +805,7 @@ namespace Personal_Expense_Tracker_System
                 )
                 .ToList();
 
-            // SORTING
+            
             string selectedSort =
                 cmbSort.SelectedItem == null
                 ? "Sort: Default"
@@ -866,7 +866,7 @@ namespace Personal_Expense_Tracker_System
                     break;
             }
 
-            // SHOW RESULTS IN DATAGRIDVIEW
+            
             foreach (ExpenseRecord expense in displayedExpenses)
             {
                 dgvExpenses.Rows.Add(
@@ -878,7 +878,7 @@ namespace Personal_Expense_Tracker_System
             }
         }
 
-        // SELECT TABLE ROW
+        
         private void dgvExpenses_SelectionChanged(
             object sender, EventArgs e)
         {
@@ -904,7 +904,7 @@ namespace Personal_Expense_Tracker_System
             dtpDate.Value = selectedExpense.Date;
         }
 
-        // ERROR MESSAGE
+        
         private void ShowStorageError(Exception ex)
         {
             MessageBox.Show(

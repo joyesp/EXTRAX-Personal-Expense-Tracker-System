@@ -102,6 +102,7 @@ namespace Personal_Expense_Tracker_System
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += btnClear_Click;
+            btnDeleteAll.Click += btnDeleteAll_Click;
             btnLogout.Click += btnLogout_Click;
 
             btnClose.Click += (s, e) =>
@@ -377,6 +378,50 @@ namespace Personal_Expense_Tracker_System
                 MessageBox.Show(
                     "Expense deleted successfully.",
                     "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                ShowStorageError(ex);
+            }
+        }
+
+        // DELETE ALL EXPENSES
+        private void btnDeleteAll_Click(object sender, EventArgs e)
+        {
+            List<ExpenseRecord> userExpenses =
+                TrackerDataStore.GetExpenses(currentUsername);
+
+            if (userExpenses.Count == 0)
+            {
+                MessageBox.Show(
+                    "There are no expenses to delete.",
+                    "No Expenses",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete ALL of your expenses?\n\n" +
+                "This action cannot be undone.",
+                "Confirm Delete All",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                TrackerDataStore.DeleteAllExpenses(currentUsername);
+                LoadExpenses();
+                ClearFields();
+
+                MessageBox.Show(
+                    "All expenses have been deleted.",
+                    "Delete All Successful",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }

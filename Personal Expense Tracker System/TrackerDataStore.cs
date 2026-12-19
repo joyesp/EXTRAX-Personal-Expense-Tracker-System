@@ -255,5 +255,21 @@ namespace Personal_Expense_Tracker_System
                 SaveData(data);
             }
         }
+
+        // DELETE ALL EXPENSES FOR ONE USER
+        public static void DeleteAllExpenses(string username)
+        {
+            lock (FileLock)
+            {
+                TrackerData data = LoadData();
+
+                data.Expenses.RemoveAll(expense =>
+                    expense.Username.Equals(
+                        username,
+                        StringComparison.OrdinalIgnoreCase));
+
+                SaveData(data);
+            }
+        }
     }
 }

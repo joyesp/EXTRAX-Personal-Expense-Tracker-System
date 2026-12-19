@@ -19,9 +19,13 @@ namespace Personal_Expense_Tracker_System
             new List<ExpenseRecord>();
 
         private TextBox txtSearch;
+        private ComboBox cmbCategoryFilter;
         private ComboBox cmbDateFilter;
+        private ComboBox cmbSort;
+
         private Label lblFromDate;
         private Label lblToDate;
+
         private DateTimePicker dtpFilterFrom;
         private DateTimePicker dtpFilterTo;
 
@@ -42,12 +46,6 @@ namespace Personal_Expense_Tracker_System
             this.loginForm = loginForm;
             currentUsername = username;
 
-            foreach (DataGridViewColumn column in dgvExpenses.Columns)
-            {
-                column.HeaderCell.Style.Alignment =
-                    DataGridViewContentAlignment.MiddleCenter;
-            }
-
             // DATA GRID VIEW SETTINGS
             dgvExpenses.ReadOnly = true;
             dgvExpenses.EditMode =
@@ -66,6 +64,12 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.RowHeadersVisible = false;
             dgvExpenses.ColumnHeadersVisible = true;
 
+            foreach (DataGridViewColumn column in dgvExpenses.Columns)
+            {
+                column.HeaderCell.Style.Alignment =
+                    DataGridViewContentAlignment.MiddleCenter;
+            }
+
             // SEARCH BOX
             txtSearch = new TextBox();
             txtSearch.Location = new Point(25, 85);
@@ -79,9 +83,35 @@ namespace Personal_Expense_Tracker_System
 
             Controls.Add(txtSearch);
 
+            // CATEGORY FILTER
+            cmbCategoryFilter = new ComboBox();
+            cmbCategoryFilter.Location = new Point(25, 124);
+            cmbCategoryFilter.Size = new Size(170, 28);
+            cmbCategoryFilter.Font = new Font("Segoe UI", 9F);
+            cmbCategoryFilter.DropDownStyle =
+                ComboBoxStyle.DropDownList;
+
+            cmbCategoryFilter.Items.AddRange(new object[]
+            {
+                "All Categories",
+                "Food",
+                "Transportation",
+                "Bills",
+                "Shopping",
+                "Health",
+                "Education",
+                "Entertainment",
+                "Personal Care",
+                "Household",
+                "Other"
+            });
+
+            cmbCategoryFilter.SelectedIndex = 0;
+            Controls.Add(cmbCategoryFilter);
+
             // DATE FILTER
             cmbDateFilter = new ComboBox();
-            cmbDateFilter.Location = new Point(25, 124);
+            cmbDateFilter.Location = new Point(210, 124);
             cmbDateFilter.Size = new Size(170, 28);
             cmbDateFilter.Font = new Font("Segoe UI", 9F);
             cmbDateFilter.DropDownStyle =
@@ -100,10 +130,32 @@ namespace Personal_Expense_Tracker_System
             cmbDateFilter.SelectedIndex = 0;
             Controls.Add(cmbDateFilter);
 
+            // SORT BY
+            cmbSort = new ComboBox();
+            cmbSort.Location = new Point(395, 124);
+            cmbSort.Size = new Size(200, 28);
+            cmbSort.Font = new Font("Segoe UI", 9F);
+            cmbSort.DropDownStyle =
+                ComboBoxStyle.DropDownList;
+
+            cmbSort.Items.AddRange(new object[]
+            {
+                "Sort: Default",
+                "Highest Amount",
+                "Lowest Amount",
+                "Category A-Z",
+                "Category Z-A",
+                "Newest First",
+                "Oldest First"
+            });
+
+            cmbSort.SelectedIndex = 0;
+            Controls.Add(cmbSort);
+
             // FROM DATE
             lblFromDate = new Label();
             lblFromDate.Text = "From:";
-            lblFromDate.Location = new Point(210, 130);
+            lblFromDate.Location = new Point(25, 164);
             lblFromDate.AutoSize = true;
             lblFromDate.Font = new Font("Segoe UI", 9F);
             lblFromDate.ForeColor = Color.DarkBlue;
@@ -112,7 +164,7 @@ namespace Personal_Expense_Tracker_System
             Controls.Add(lblFromDate);
 
             dtpFilterFrom = new DateTimePicker();
-            dtpFilterFrom.Location = new Point(252, 124);
+            dtpFilterFrom.Location = new Point(65, 158);
             dtpFilterFrom.Size = new Size(125, 27);
             dtpFilterFrom.Font = new Font("Segoe UI", 9F);
             dtpFilterFrom.Format = DateTimePickerFormat.Short;
@@ -124,7 +176,7 @@ namespace Personal_Expense_Tracker_System
             // TO DATE
             lblToDate = new Label();
             lblToDate.Text = "To:";
-            lblToDate.Location = new Point(390, 130);
+            lblToDate.Location = new Point(210, 164);
             lblToDate.AutoSize = true;
             lblToDate.Font = new Font("Segoe UI", 9F);
             lblToDate.ForeColor = Color.DarkBlue;
@@ -133,7 +185,7 @@ namespace Personal_Expense_Tracker_System
             Controls.Add(lblToDate);
 
             dtpFilterTo = new DateTimePicker();
-            dtpFilterTo.Location = new Point(420, 124);
+            dtpFilterTo.Location = new Point(240, 158);
             dtpFilterTo.Size = new Size(125, 27);
             dtpFilterTo.Font = new Font("Segoe UI", 9F);
             dtpFilterTo.Format = DateTimePickerFormat.Short;
@@ -142,11 +194,17 @@ namespace Personal_Expense_Tracker_System
 
             Controls.Add(dtpFilterTo);
 
-            // EVENT HANDLERS
+            // FILTER EVENT HANDLERS
             txtSearch.TextChanged += txtSearch_TextChanged;
+
+            cmbCategoryFilter.SelectedIndexChanged +=
+                categoryFilter_ValueChanged;
 
             cmbDateFilter.SelectedIndexChanged +=
                 dateFilter_ValueChanged;
+
+            cmbSort.SelectedIndexChanged +=
+                sortFilter_ValueChanged;
 
             dtpFilterFrom.ValueChanged +=
                 dateFilter_ValueChanged;
@@ -157,7 +215,7 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.SelectionChanged +=
                 dgvExpenses_SelectionChanged;
 
-            // EXPENSE CATEGORIES
+            // EXPENSE ENTRY CATEGORIES
             cmbCategory.Items.Clear();
 
             cmbCategory.Items.AddRange(new object[]
@@ -196,6 +254,7 @@ namespace Personal_Expense_Tracker_System
                 "Personal Expense Tracker - " + currentUsername;
         }
 
+        // LOGOUT
         private void btnLogout_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -265,6 +324,11 @@ namespace Personal_Expense_Tracker_System
         {
         }
 
+        private void lblSection_Click(
+            object sender, EventArgs e)
+        {
+        }
+
         // READ EXPENSE DETAILS
         private bool TryReadExpense(out ExpenseRecord expense)
         {
@@ -314,14 +378,12 @@ namespace Personal_Expense_Tracker_System
 
             if (dgvExpenses.SelectedRows.Count > 0)
             {
-                int index =
-                    dgvExpenses.SelectedRows[0].Index;
+                int index = dgvExpenses.SelectedRows[0].Index;
 
                 if (index >= 0 &&
                     index < displayedExpenses.Count)
                 {
-                    selectedId =
-                        displayedExpenses[index].Id;
+                    selectedId = displayedExpenses[index].Id;
                 }
             }
 
@@ -510,6 +572,20 @@ namespace Personal_Expense_Tracker_System
             DisplayExpenses();
         }
 
+        // CATEGORY FILTER
+        private void categoryFilter_ValueChanged(
+            object sender, EventArgs e)
+        {
+            DisplayExpenses();
+        }
+
+        // SORT FILTER
+        private void sortFilter_ValueChanged(
+            object sender, EventArgs e)
+        {
+            DisplayExpenses();
+        }
+
         // DATE FILTER
         private void dateFilter_ValueChanged(
             object sender, EventArgs e)
@@ -528,9 +604,15 @@ namespace Personal_Expense_Tracker_System
             DisplayExpenses();
         }
 
-        // DISPLAY EXPENSES IN TABLE
+        // DISPLAY FILTERED AND SORTED EXPENSES
         private void DisplayExpenses()
         {
+            if (cmbDateFilter == null ||
+                cmbCategoryFilter == null ||
+                cmbSort == null ||
+                txtSearch == null)
+                return;
+
             string searchText = txtSearch.Text.Trim();
 
             DateTime today = DateTime.Today;
@@ -538,12 +620,18 @@ namespace Personal_Expense_Tracker_System
             DateTime? startDate = null;
             DateTime? endDate = null;
 
-            string selectedFilter =
+            string selectedDateFilter =
                 cmbDateFilter.SelectedItem == null
                 ? "All Dates"
                 : cmbDateFilter.SelectedItem.ToString();
 
-            switch (selectedFilter)
+            string selectedCategory =
+                cmbCategoryFilter.SelectedItem == null
+                ? "All Categories"
+                : cmbCategoryFilter.SelectedItem.ToString();
+
+            // DATE FILTER CONDITIONS
+            switch (selectedDateFilter)
             {
                 case "Today":
                     startDate = today;
@@ -586,6 +674,7 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.Rows.Clear();
             dgvExpenses.ClearSelection();
 
+            // CHECK INVALID CUSTOM DATE RANGE
             if (startDate.HasValue &&
                 endDate.HasValue &&
                 startDate.Value.Date > endDate.Value.Date)
@@ -596,23 +685,112 @@ namespace Personal_Expense_Tracker_System
                 return;
             }
 
+            // SEARCH AND FILTER
             displayedExpenses = allExpenses
                 .Where(expense =>
-                    (expense.Name.Contains(
-                        searchText,
-                        StringComparison.OrdinalIgnoreCase) ||
+                    (
+                        string.IsNullOrWhiteSpace(searchText) ||
 
-                     expense.Category.Contains(
-                        searchText,
-                        StringComparison.OrdinalIgnoreCase)) &&
+                        expense.Name.Contains(
+                            searchText,
+                            StringComparison.OrdinalIgnoreCase) ||
 
-                    (!startDate.HasValue ||
-                     expense.Date.Date >= startDate.Value.Date) &&
+                        expense.Category.Contains(
+                            searchText,
+                            StringComparison.OrdinalIgnoreCase)
+                    )
 
-                    (!endDate.HasValue ||
-                     expense.Date.Date <= endDate.Value.Date))
+                    &&
+
+                    (
+                        selectedCategory == "All Categories" ||
+
+                        string.Equals(
+                            expense.Category,
+                            selectedCategory,
+                            StringComparison.OrdinalIgnoreCase)
+                    )
+
+                    &&
+
+                    (
+                        !startDate.HasValue ||
+
+                        expense.Date.Date >= startDate.Value.Date
+                    )
+
+                    &&
+
+                    (
+                        !endDate.HasValue ||
+
+                        expense.Date.Date <= endDate.Value.Date
+                    )
+                )
                 .ToList();
 
+            // SORTING
+            string selectedSort =
+                cmbSort.SelectedItem == null
+                ? "Sort: Default"
+                : cmbSort.SelectedItem.ToString();
+
+            switch (selectedSort)
+            {
+                case "Highest Amount":
+                    displayedExpenses =
+                        displayedExpenses
+                        .OrderByDescending(e => e.Amount)
+                        .ToList();
+                    break;
+
+                case "Lowest Amount":
+                    displayedExpenses =
+                        displayedExpenses
+                        .OrderBy(e => e.Amount)
+                        .ToList();
+                    break;
+
+                case "Category A-Z":
+                    displayedExpenses =
+                        displayedExpenses
+                        .OrderBy(
+                            e => e.Category,
+                            StringComparer.OrdinalIgnoreCase)
+                        .ThenBy(
+                            e => e.Name,
+                            StringComparer.OrdinalIgnoreCase)
+                        .ToList();
+                    break;
+
+                case "Category Z-A":
+                    displayedExpenses =
+                        displayedExpenses
+                        .OrderByDescending(
+                            e => e.Category,
+                            StringComparer.OrdinalIgnoreCase)
+                        .ThenBy(
+                            e => e.Name,
+                            StringComparer.OrdinalIgnoreCase)
+                        .ToList();
+                    break;
+
+                case "Newest First":
+                    displayedExpenses =
+                        displayedExpenses
+                        .OrderByDescending(e => e.Date)
+                        .ToList();
+                    break;
+
+                case "Oldest First":
+                    displayedExpenses =
+                        displayedExpenses
+                        .OrderBy(e => e.Date)
+                        .ToList();
+                    break;
+            }
+
+            // SHOW RESULTS IN DATAGRIDVIEW
             foreach (ExpenseRecord expense in displayedExpenses)
             {
                 dgvExpenses.Rows.Add(
@@ -659,11 +837,6 @@ namespace Personal_Expense_Tracker_System
                 "Storage Error",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
-        }
-
-        private void lblSection_Click(
-            object sender, EventArgs e)
-        {
         }
     }
 }

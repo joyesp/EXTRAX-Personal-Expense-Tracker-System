@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -31,13 +30,13 @@ namespace Personal_Expense_Tracker_System
         {
             InitializeComponent();
 
+            currentUsername = username;
+
             foreach (DataGridViewColumn column in dgvExpenses.Columns)
             {
                 column.HeaderCell.Style.Alignment =
                     DataGridViewContentAlignment.MiddleCenter;
             }
-
-            currentUsername = username;
 
             // DATA GRID VIEW SETTINGS
             dgvExpenses.ReadOnly = true;
@@ -60,7 +59,7 @@ namespace Personal_Expense_Tracker_System
             // SEARCH BOX
             txtSearch = new TextBox();
             txtSearch.Location = new Point(25, 85);
-            txtSearch.Size = new Size(650, 30);
+            txtSearch.Size = new Size(790, 30);
             txtSearch.Font = new Font("Segoe UI", 9.5F);
             txtSearch.BackColor = Color.White;
             txtSearch.ForeColor = Color.DarkBlue;
@@ -176,6 +175,7 @@ namespace Personal_Expense_Tracker_System
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += btnClear_Click;
+            btnLogout.Click += btnLogout_Click;
 
             btnClose.Click += (s, e) => this.Close();
 
@@ -184,6 +184,24 @@ namespace Personal_Expense_Tracker_System
 
             lblAppTitle.Text =
                 "Personal Expense Tracker - " + currentUsername;
+        }
+
+        // LOGOUT
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                Form1 loginForm = new Form1();
+                loginForm.Show();
+
+                this.Close();
+            }
         }
 
         private void PersonalExpenseTracker_Load(

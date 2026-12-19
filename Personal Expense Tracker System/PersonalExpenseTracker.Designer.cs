@@ -55,6 +55,10 @@ namespace Personal_Expense_Tracker_System
             lblExpenseCount = new Label();
             lblTotalAmount = new Label();
             pnlSummary = new Panel();
+            txtSearch = new TextBox();
+            cmbCategoryFilter = new ComboBox();
+            cmbDateFilter = new ComboBox();
+            cmbSort = new ComboBox();
             pnlTitleBar.SuspendLayout();
             panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvExpenses).BeginInit();
@@ -208,6 +212,7 @@ namespace Personal_Expense_Tracker_System
             // 
             // cmbCategory
             // 
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategory.BackColor = Color.MidnightBlue;
             cmbCategory.FlatStyle = FlatStyle.Flat;
             cmbCategory.Font = new Font("Segoe UI", 9F);
@@ -350,7 +355,7 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.DefaultCellStyle = dataGridViewCellStyle3;
             dgvExpenses.EditMode = DataGridViewEditMode.EditProgrammatically;
             dgvExpenses.EnableHeadersVisualStyles = false;
-            dgvExpenses.Location = new Point(25, 177);
+            dgvExpenses.Location = new Point(25, 160);
             dgvExpenses.MultiSelect = false;
             dgvExpenses.Name = "dgvExpenses";
             dgvExpenses.ReadOnly = true;
@@ -358,7 +363,7 @@ namespace Personal_Expense_Tracker_System
             dgvExpenses.RowHeadersWidth = 51;
             dgvExpenses.RowTemplate.Height = 35;
             dgvExpenses.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvExpenses.Size = new Size(790, 413);
+            dgvExpenses.Size = new Size(790, 400);
             dgvExpenses.TabIndex = 1;
             // 
             // dataGridViewTextBoxColumn1
@@ -422,12 +427,69 @@ namespace Personal_Expense_Tracker_System
             pnlSummary.Size = new Size(790, 65);
             pnlSummary.TabIndex = 0;
             // 
+            // 
+            // txtSearch
+            // 
+            txtSearch.BackColor = Color.White;
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.Font = new Font("Segoe UI", 9.5F);
+            txtSearch.ForeColor = Color.DarkBlue;
+            txtSearch.Location = new Point(25, 85);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Search by expense name or category...";
+            txtSearch.Size = new Size(790, 30);
+            txtSearch.TabIndex = 5;
+            // 
+            // cmbCategoryFilter
+            // 
+            cmbCategoryFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbCategoryFilter.Font = new Font("Segoe UI", 9F);
+            cmbCategoryFilter.Items.AddRange(new object[] {
+                "All Categories", "Food", "Transportation", "Bills", "Shopping",
+                "Health", "Education", "Entertainment", "Personal Care",
+                "Household", "Other"});
+            cmbCategoryFilter.Location = new Point(25, 124);
+            cmbCategoryFilter.Name = "cmbCategoryFilter";
+            cmbCategoryFilter.Size = new Size(170, 28);
+            cmbCategoryFilter.TabIndex = 6;
+            cmbCategoryFilter.SelectedIndex = 0;
+            // 
+            // cmbDateFilter
+            // 
+            cmbDateFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbDateFilter.Font = new Font("Segoe UI", 9F);
+            cmbDateFilter.Items.AddRange(new object[] {
+                "All Dates", "Today", "This Week", "This Month",
+                "This Year"});
+            cmbDateFilter.Location = new Point(210, 124);
+            cmbDateFilter.Name = "cmbDateFilter";
+            cmbDateFilter.Size = new Size(170, 28);
+            cmbDateFilter.TabIndex = 7;
+            cmbDateFilter.SelectedIndex = 0;
+            // 
+            // cmbSort
+            // 
+            cmbSort.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSort.Font = new Font("Segoe UI", 9F);
+            cmbSort.Items.AddRange(new object[] {
+                "Sort: Default", "Highest Amount", "Lowest Amount",
+                "Category A-Z", "Category Z-A", "Newest First", "Oldest First"});
+            cmbSort.Location = new Point(395, 124);
+            cmbSort.Name = "cmbSort";
+            cmbSort.Size = new Size(200, 28);
+            cmbSort.TabIndex = 8;
+            cmbSort.SelectedIndex = 0;
+            // 
             // PersonalExpenseTracker
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1200, 720);
             Controls.Add(pnlSummary);
+            Controls.Add(cmbSort);
+            Controls.Add(cmbDateFilter);
+            Controls.Add(cmbCategoryFilter);
+            Controls.Add(txtSearch);
             Controls.Add(dgvExpenses);
             Controls.Add(lblExpenseRecords);
             Controls.Add(panel3);
@@ -491,6 +553,10 @@ namespace Personal_Expense_Tracker_System
         private Label lblExpenseCount;
         private Label lblTotalAmount;
         private Panel pnlSummary;
+        private TextBox txtSearch;
+        private ComboBox cmbCategoryFilter;
+        private ComboBox cmbDateFilter;
+        private ComboBox cmbSort;
 
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;

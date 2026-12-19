@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -17,17 +17,6 @@ namespace Personal_Expense_Tracker_System
 
         private List<ExpenseRecord> displayedExpenses =
             new List<ExpenseRecord>();
-
-        private TextBox txtSearch;
-        private ComboBox cmbCategoryFilter;
-        private ComboBox cmbDateFilter;
-        private ComboBox cmbSort;
-
-        private Label lblFromDate;
-        private Label lblToDate;
-
-        private DateTimePicker dtpFilterFrom;
-        private DateTimePicker dtpFilterTo;
 
         public PersonalExpenseTracker() : this("Guest", null)
         {
@@ -70,130 +59,6 @@ namespace Personal_Expense_Tracker_System
                     DataGridViewContentAlignment.MiddleCenter;
             }
 
-            // SEARCH BOX
-            txtSearch = new TextBox();
-            txtSearch.Location = new Point(25, 85);
-            txtSearch.Size = new Size(790, 30);
-            txtSearch.Font = new Font("Segoe UI", 9.5F);
-            txtSearch.BackColor = Color.White;
-            txtSearch.ForeColor = Color.DarkBlue;
-            txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.PlaceholderText =
-                "Search by expense name or category...";
-
-            Controls.Add(txtSearch);
-
-            // CATEGORY FILTER
-            cmbCategoryFilter = new ComboBox();
-            cmbCategoryFilter.Location = new Point(25, 124);
-            cmbCategoryFilter.Size = new Size(170, 28);
-            cmbCategoryFilter.Font = new Font("Segoe UI", 9F);
-            cmbCategoryFilter.DropDownStyle =
-                ComboBoxStyle.DropDownList;
-
-            cmbCategoryFilter.Items.AddRange(new object[]
-            {
-                "All Categories",
-                "Food",
-                "Transportation",
-                "Bills",
-                "Shopping",
-                "Health",
-                "Education",
-                "Entertainment",
-                "Personal Care",
-                "Household",
-                "Other"
-            });
-
-            cmbCategoryFilter.SelectedIndex = 0;
-            Controls.Add(cmbCategoryFilter);
-
-            // DATE FILTER
-            cmbDateFilter = new ComboBox();
-            cmbDateFilter.Location = new Point(210, 124);
-            cmbDateFilter.Size = new Size(170, 28);
-            cmbDateFilter.Font = new Font("Segoe UI", 9F);
-            cmbDateFilter.DropDownStyle =
-                ComboBoxStyle.DropDownList;
-
-            cmbDateFilter.Items.AddRange(new object[]
-            {
-                "All Dates",
-                "Today",
-                "This Week",
-                "This Month",
-                "This Year",
-                "Custom Date Range"
-            });
-
-            cmbDateFilter.SelectedIndex = 0;
-            Controls.Add(cmbDateFilter);
-
-            // SORT BY
-            cmbSort = new ComboBox();
-            cmbSort.Location = new Point(395, 124);
-            cmbSort.Size = new Size(200, 28);
-            cmbSort.Font = new Font("Segoe UI", 9F);
-            cmbSort.DropDownStyle =
-                ComboBoxStyle.DropDownList;
-
-            cmbSort.Items.AddRange(new object[]
-            {
-                "Sort: Default",
-                "Highest Amount",
-                "Lowest Amount",
-                "Category A-Z",
-                "Category Z-A",
-                "Newest First",
-                "Oldest First"
-            });
-
-            cmbSort.SelectedIndex = 0;
-            Controls.Add(cmbSort);
-
-            // FROM DATE
-            lblFromDate = new Label();
-            lblFromDate.Text = "From:";
-            lblFromDate.Location = new Point(25, 164);
-            lblFromDate.AutoSize = true;
-            lblFromDate.Font = new Font("Segoe UI", 9F);
-            lblFromDate.ForeColor = Color.DarkBlue;
-            lblFromDate.Visible = false;
-
-            Controls.Add(lblFromDate);
-
-            dtpFilterFrom = new DateTimePicker();
-            dtpFilterFrom.Location = new Point(65, 158);
-            dtpFilterFrom.Size = new Size(125, 27);
-            dtpFilterFrom.Font = new Font("Segoe UI", 9F);
-            dtpFilterFrom.Format = DateTimePickerFormat.Short;
-            dtpFilterFrom.Value = DateTime.Today;
-            dtpFilterFrom.Visible = false;
-
-            Controls.Add(dtpFilterFrom);
-
-            // TO DATE
-            lblToDate = new Label();
-            lblToDate.Text = "To:";
-            lblToDate.Location = new Point(210, 164);
-            lblToDate.AutoSize = true;
-            lblToDate.Font = new Font("Segoe UI", 9F);
-            lblToDate.ForeColor = Color.DarkBlue;
-            lblToDate.Visible = false;
-
-            Controls.Add(lblToDate);
-
-            dtpFilterTo = new DateTimePicker();
-            dtpFilterTo.Location = new Point(240, 158);
-            dtpFilterTo.Size = new Size(125, 27);
-            dtpFilterTo.Font = new Font("Segoe UI", 9F);
-            dtpFilterTo.Format = DateTimePickerFormat.Short;
-            dtpFilterTo.Value = DateTime.Today;
-            dtpFilterTo.Visible = false;
-
-            Controls.Add(dtpFilterTo);
-
             // FILTER EVENT HANDLERS
             txtSearch.TextChanged += txtSearch_TextChanged;
 
@@ -205,12 +70,6 @@ namespace Personal_Expense_Tracker_System
 
             cmbSort.SelectedIndexChanged +=
                 sortFilter_ValueChanged;
-
-            dtpFilterFrom.ValueChanged +=
-                dateFilter_ValueChanged;
-
-            dtpFilterTo.ValueChanged +=
-                dateFilter_ValueChanged;
 
             dgvExpenses.SelectionChanged +=
                 dgvExpenses_SelectionChanged;
@@ -233,7 +92,7 @@ namespace Personal_Expense_Tracker_System
             });
 
             cmbCategory.DropDownStyle =
-                ComboBoxStyle.DropDown;
+                ComboBoxStyle.DropDownList;
 
             cmbCategory.SelectedIndex = -1;
             cmbCategory.Text = "";
@@ -590,17 +449,6 @@ namespace Personal_Expense_Tracker_System
         private void dateFilter_ValueChanged(
             object sender, EventArgs e)
         {
-            bool customRange =
-                cmbDateFilter.SelectedItem != null &&
-                cmbDateFilter.SelectedItem.ToString()
-                    == "Custom Date Range";
-
-            lblFromDate.Visible = customRange;
-            dtpFilterFrom.Visible = customRange;
-
-            lblToDate.Visible = customRange;
-            dtpFilterTo.Visible = customRange;
-
             DisplayExpenses();
         }
 
@@ -665,25 +513,10 @@ namespace Personal_Expense_Tracker_System
                         new DateTime(today.Year, 12, 31);
                     break;
 
-                case "Custom Date Range":
-                    startDate = dtpFilterFrom.Value.Date;
-                    endDate = dtpFilterTo.Value.Date;
-                    break;
             }
 
             dgvExpenses.Rows.Clear();
             dgvExpenses.ClearSelection();
-
-            // CHECK INVALID CUSTOM DATE RANGE
-            if (startDate.HasValue &&
-                endDate.HasValue &&
-                startDate.Value.Date > endDate.Value.Date)
-            {
-                displayedExpenses =
-                    new List<ExpenseRecord>();
-
-                return;
-            }
 
             // SEARCH AND FILTER
             displayedExpenses = allExpenses
